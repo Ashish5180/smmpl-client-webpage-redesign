@@ -98,7 +98,7 @@ export function AboutSection({ leaders }: AboutSectionProps) {
             {/* CTA Button */}
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/about/our-story"
+                href="/about-us"
                 className="group bg-brand-action hover:bg-brand-dark text-paper font-medium h-12 px-7 rounded-lg inline-flex items-center gap-2.5 transition-colors text-sm sm:text-base cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-action select-none"
               >
                 <span>Know More</span>

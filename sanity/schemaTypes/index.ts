@@ -5,7 +5,18 @@ import { industry } from "./industry";
 import { product } from "./product";
 import { clientLogo } from "./client";
 import { post } from "./post";
+import { machine } from "./machine";
+import { facilityPhoto } from "./facilityPhoto";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [siteSettings, heroSlide, industry, product, clientLogo, post],
+  types: [
+    siteSettings,
+    heroSlide,
+    industry,
+    product,
+    clientLogo,
+    post,
+    machine,
+    facilityPhoto,
+  ],
 };

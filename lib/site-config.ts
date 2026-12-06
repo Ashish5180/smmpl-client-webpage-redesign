@@ -81,7 +81,7 @@ export const siteConfig = {
   footerNavigation: {
     information: [
       { label: "Home", href: "/" },
-      { label: "Our Story", href: "/about/our-story" },
+      { label: "About Us", href: "/about-us" },
       { label: "Blogs", href: "/blog" },
       { label: "Careers", href: "/careers" },
       { label: "Contact Us", href: "/contact" },
@@ -105,14 +105,7 @@ export const siteConfig = {
 
   navLinks: [
     { label: "Home", href: "/" },
-    {
-      label: "About Us",
-      href: "/about",
-      children: [
-        { label: "Our Story", href: "/about/our-story", icon: "OurStory" },
-        { label: "Our Mission & Vision", href: "/about/mission-vision", icon: "MissionVision" },
-      ],
-    },
+    { label: "About Us", href: "/about-us" },
     {
       label: "Products",
       href: "/products",
