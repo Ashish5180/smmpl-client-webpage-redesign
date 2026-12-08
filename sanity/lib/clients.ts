@@ -1,16 +1,23 @@
 import { defineQuery } from "next-sanity";
 import type { SanityImageSource } from "@sanity/image-url";
-import { CLIENT_ROW_ONE, CLIENT_ROW_TWO, type ClientItem } from "@/lib/clients";
 import { HOME_STATS, type StatItem } from "@/lib/stats";
 import { client } from "./client";
 import { urlFor } from "./image";
 
-export interface ClientShowcaseItem extends ClientItem {
+export interface ClientShowcaseItem {
+  _id: string;
+  name: string;
   website?: string;
+  logo: {
+    url: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
 
 export const CLIENTS_PAGE_QUERY = defineQuery(`{
-  "clients": *[_type == "client"] | order(coalesce(order, 999) asc, _createdAt asc) {
+  "clients": *[_type == "client" && defined(logo.asset)] | order(coalesce(order, 999) asc, _createdAt asc) {
     _id,
     name,
     website,
@@ -60,15 +67,9 @@ interface RawClientsPageResult {
   }> | null;
 }
 
-const FALLBACK_CLIENTS: ClientShowcaseItem[] = [
-  ...CLIENT_ROW_ONE,
-  ...CLIENT_ROW_TWO,
-];
-
 export async function getClientsPageData(): Promise<{
   clients: ClientShowcaseItem[];
   stats: StatItem[];
-  usingPlaceholders: boolean;
 }> {
   try {
     const data = await client
@@ -79,39 +80,33 @@ export async function getClientsPageData(): Promise<{
         { next: { revalidate: 30, tags: ["clients", "siteSettings"] } }
       );
 
-    const hasSanityClients = Boolean(data.clients && data.clients.length > 0);
-    const clients: ClientShowcaseItem[] = hasSanityClients
-      ? data.clients!.map((doc) => {
-          const hasLogo = Boolean(doc.logo?.asset);
-          const isSvg = doc.logo?.asset?.mimeType === "image/svg+xml";
-          const dims = doc.logo?.asset?.metadata?.dimensions;
-          const aspectRatio =
-            dims && dims.height > 0 ? dims.width / dims.height : 2.5;
+    const clients: ClientShowcaseItem[] = (data.clients ?? [])
+      .filter((doc) => Boolean(doc.logo?.asset))
+      .map((doc) => {
+        const isSvg = doc.logo?.asset?.mimeType === "image/svg+xml";
+        const dims = doc.logo?.asset?.metadata?.dimensions;
+        const aspectRatio =
+          dims && dims.height > 0 ? dims.width / dims.height : 2.5;
 
-          return {
-            _id: doc._id,
-            name: doc.name,
-            website: doc.website,
-            isPlaceholder: !hasLogo,
-            logo:
-              hasLogo && doc.logo
-                ? {
-                    url: isSvg
-                      ? urlFor(doc.logo).url()
-                      : urlFor(doc.logo)
-                          .height(180)
-                          .fit("max")
-                          .auto("format")
-                          .quality(90)
-                          .url(),
-                    alt: doc.logo.alt || `${doc.name} logo`,
-                    width: Math.max(80, Math.round(64 * aspectRatio)),
-                    height: 64,
-                  }
-                : undefined,
-          };
-        })
-      : FALLBACK_CLIENTS;
+        return {
+          _id: doc._id,
+          name: doc.name,
+          website: doc.website,
+          logo: {
+            url: isSvg
+              ? urlFor(doc.logo!).url()
+              : urlFor(doc.logo!)
+                  .height(200)
+                  .fit("max")
+                  .auto("format")
+                  .quality(90)
+                  .url(),
+            alt: doc.logo?.alt || `${doc.name} logo`,
+            width: Math.max(96, Math.round(72 * aspectRatio)),
+            height: 72,
+          },
+        };
+      });
 
     const validStats = (data.stats ?? []).filter(
       (item) => typeof item?.value === "number" && Boolean(item?.label)
@@ -126,17 +121,12 @@ export async function getClientsPageData(): Promise<{
           }))
         : HOME_STATS;
 
-    return {
-      clients,
-      stats,
-      usingPlaceholders: !hasSanityClients,
-    };
+    return { clients, stats };
   } catch (error) {
-    console.error("Failed to fetch clients page data from Sanity, using fallback:", error);
+    console.error("Failed to fetch clients from Sanity:", error);
     return {
-      clients: FALLBACK_CLIENTS,
+      clients: [],
       stats: HOME_STATS,
-      usingPlaceholders: true,
     };
   }
 }

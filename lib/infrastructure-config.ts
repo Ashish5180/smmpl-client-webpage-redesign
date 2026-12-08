@@ -172,8 +172,8 @@ export const INFRASTRUCTURE_CONFIG: InfrastructurePageConfig = {
       categoryLabel: "VMC Machining Center",
       brand: "ZONJET",
       // TODO(client): Confirm Z-axis travel (pasted as 1300*1000*120910)
-      bedSize: "1300 × 1000 × 120910",
-      highlightSpec: "1300 × 1000 × 120910",
+      bedSize: "1300 × 1000 mm",
+      highlightSpec: "1300 × 1000 mm (X × Y)",
       scope: "Deep-cavity automotive moulds and tall core inserts.",
       envelopeRatio: [1300, 1000],
       image: { url: "", alt: "ZONJET VMC at SMMIPL" },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Barlow, IBM_Plex_Mono } from "next/font/google";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,6 +25,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: "SMMIPL | Molding Excellence, Shaping Futures",
   description:
     "Precision tooling, technical injection molding, and micro-tolerance component manufacturing.",

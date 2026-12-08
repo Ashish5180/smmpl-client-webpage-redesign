@@ -7,17 +7,14 @@ import { TrustedSection } from "@/components/home/TrustedSection";
 import { QuoteBuilder } from "@/components/quote/QuoteBuilder";
 import { BlogSection } from "@/components/home/BlogSection";
 import { getHomePageData } from "@/sanity/lib/queries";
+import { getAllBlogPosts } from "@/sanity/lib/blog";
 
 export default async function HomePage() {
-  const {
-    heroSlides,
-    leaders,
-    industries,
-    products,
-    stats,
-    clientRows,
-    posts,
-  } = await getHomePageData();
+  const [
+    { heroSlides, leaders, industries, products, stats, clientRows },
+    blogPosts,
+  ] = await Promise.all([getHomePageData(), getAllBlogPosts()]);
+  const recentPosts = blogPosts.slice(0, 3);
 
   return (
     <div>
@@ -40,7 +37,7 @@ export default async function HomePage() {
       <QuoteBuilder />
 
       {/* 7. Latest Blogs & News Section */}
-      <BlogSection posts={posts} />
+      <BlogSection posts={recentPosts} />
     </div>
   );
 }

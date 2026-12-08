@@ -8,6 +8,8 @@ import { ClientsShowcaseGrid } from "@/components/clients/ClientsShowcaseGrid";
 import { siteConfig } from "@/lib/site";
 import { getClientsPageData } from "@/sanity/lib/clients";
 
+export const revalidate = 30;
+
 export const metadata: Metadata = {
   title: `Our Clients & OEM Partners | ${siteConfig.name}`,
   description:
@@ -112,9 +114,11 @@ export default async function ClientsPage() {
                 </h2>
               </div>
 
-              <p className="font-mono text-xs text-muted tabular-nums">
-                {String(clients.length).padStart(2, "0")} Listed Partners
-              </p>
+              {clients.length > 0 && (
+                <p className="font-mono text-xs text-muted tabular-nums">
+                  {String(clients.length).padStart(2, "0")} Partners
+                </p>
+              )}
             </div>
           </FadeIn>
 

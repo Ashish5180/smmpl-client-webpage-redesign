@@ -16,16 +16,29 @@ export function ClientsShowcaseGrid({ clients }: ClientsShowcaseGridProps) {
   const prefersReduced = useReducedMotion();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
+  if (clients.length === 0) {
+    return (
+      <div className="py-16 text-center">
+        <p className="text-base text-neutral-600 font-body">
+          Partner logos published in Sanity Studio will appear here automatically.
+        </p>
+      </div>
+    );
+  }
+
+  // Adapt layout cleanly to the exact number of logos returned from Sanity
+  const layoutClass =
+    clients.length <= 3
+      ? "flex flex-wrap items-center justify-center gap-x-14 gap-y-12 sm:gap-x-20 lg:gap-x-24"
+      : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-14 sm:gap-x-12 sm:gap-y-16 items-center justify-items-center";
+
   return (
-    <div
-      onMouseLeave={() => setHoveredId(null)}
-      className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 border-t border-l border-line"
-    >
+    <div onMouseLeave={() => setHoveredId(null)} className={layoutClass}>
       {clients.map((client, idx) => {
         const isHovered = hoveredId === client._id;
         const isDimmed = hoveredId !== null && !isHovered;
 
-        const inner = (
+        const content = (
           <motion.div
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -33,53 +46,41 @@ export function ClientsShowcaseGrid({ clients }: ClientsShowcaseGridProps) {
             transition={{
               duration: prefersReduced ? 0.15 : 0.45,
               ease: EASE_OUT,
-              delay: prefersReduced ? 0 : Math.min(idx * 0.035, 0.35),
+              delay: prefersReduced ? 0 : Math.min(idx * 0.04, 0.32),
             }}
-            className="relative h-44 sm:h-52 lg:h-56 p-6 sm:p-8 flex flex-col items-center justify-center transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] bg-paper group-hover:bg-[#f9f9fb] group-focus-visible:bg-[#f9f9fb]"
+            className="relative py-4 px-2 flex flex-col items-center justify-center"
           >
-            {/* 2px gentle top hairline accent on hover/focus */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-brand origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            />
-
-            {/* Logo or Calm Wordmark Fallback */}
+            {/* Frameless floating logo */}
             <div
-              className={`relative flex items-center justify-center w-full h-16 sm:h-20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`relative flex items-center justify-center h-16 sm:h-20 transition-[opacity,filter,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isDimmed
-                  ? "opacity-35 grayscale"
+                  ? "opacity-25 grayscale"
                   : isHovered
-                    ? "opacity-100 grayscale-0 scale-[1.04]"
+                    ? "opacity-100 grayscale-0 scale-[1.06]"
                     : "opacity-75 grayscale"
               }`}
             >
-              {client.logo ? (
-                <Image
-                  src={client.logo.url}
-                  alt={client.logo.alt}
-                  width={client.logo.width}
-                  height={client.logo.height}
-                  sizes="(max-width: 768px) 45vw, 22vw"
-                  unoptimized={client.logo.url.includes(".svg")}
-                  className="max-h-14 sm:max-h-16 w-auto max-w-[82%] object-contain"
-                />
-              ) : (
-                <span className="font-heading font-semibold text-base sm:text-lg text-neutral-400 group-hover:text-ink transition-colors duration-300 text-center tracking-tight select-none">
-                  {client.name}
-                </span>
-              )}
+              <Image
+                src={client.logo.url}
+                alt={client.logo.alt}
+                width={client.logo.width}
+                height={client.logo.height}
+                sizes="(max-width: 768px) 42vw, 200px"
+                unoptimized={client.logo.url.includes(".svg")}
+                className="max-h-14 sm:max-h-16 md:max-h-20 w-auto max-w-[180px] sm:max-w-[200px] object-contain"
+              />
             </div>
 
-            {/* Quiet Bottom Company Name Reveal on Hover/Focus */}
+            {/* Quiet floating caption below logo on hover/focus */}
             <div
-              className={`absolute bottom-3.5 inset-x-4 flex items-center justify-center gap-1.5 transition-all duration-300 ease-out ${
+              className={`mt-3 flex items-center justify-center gap-1 transition-[opacity,transform] duration-300 ease-out ${
                 isHovered
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-1"
               }`}
             >
-              <span className="font-mono text-[11px] text-neutral-600 truncate max-w-[85%]">
-                {client.logo ? client.name : "Upload logo in Studio → Clients"}
+              <span className="font-mono text-[11px] text-neutral-600 whitespace-nowrap">
+                {client.name}
               </span>
               {client.website && (
                 <ArrowUpRight
@@ -91,8 +92,8 @@ export function ClientsShowcaseGrid({ clients }: ClientsShowcaseGridProps) {
           </motion.div>
         );
 
-        const cellClass =
-          "group relative border-r border-b border-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-action focus-visible:ring-inset";
+        const triggerClass =
+          "group relative focus-visible:outline-2 focus-visible:outline-brand-action focus-visible:outline-offset-4 rounded-lg";
 
         if (client.website) {
           return (
@@ -105,9 +106,9 @@ export function ClientsShowcaseGrid({ clients }: ClientsShowcaseGridProps) {
               onMouseEnter={() => setHoveredId(client._id)}
               onFocus={() => setHoveredId(client._id)}
               onBlur={() => setHoveredId(null)}
-              className={cellClass}
+              className={triggerClass}
             >
-              {inner}
+              {content}
             </a>
           );
         }
@@ -120,9 +121,9 @@ export function ClientsShowcaseGrid({ clients }: ClientsShowcaseGridProps) {
             onMouseEnter={() => setHoveredId(client._id)}
             onFocus={() => setHoveredId(client._id)}
             onBlur={() => setHoveredId(null)}
-            className={cellClass}
+            className={triggerClass}
           >
-            {inner}
+            {content}
           </div>
         );
       })}

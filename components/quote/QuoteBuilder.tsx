@@ -335,7 +335,7 @@ export function QuoteBuilder({
                     >
                       <span>{submitError}</span>
                       <a
-                        href={`tel:${siteConfig.contact.phonePrimary}`}
+                        href={`tel:${siteConfig.contact.phonePrimary.replace(/[^0-9+]/g, "")}`}
                         className="inline-flex items-center gap-1.5 font-semibold text-brand-action hover:underline min-h-[44px]"
                       >
                         <Phone className="w-4 h-4" aria-hidden="true" />

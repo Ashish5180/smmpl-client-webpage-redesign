@@ -82,18 +82,18 @@ export const HERO_SLIDES: HeroSlide[] = [
 export const HERO_STATS: HeroStat[] = [
   {
     id: "stat-years",
-    value: "00+",
+    value: "7+",
     label: "Years Experience",
   },
   {
-    id: "stat-toolings",
-    value: "000+",
-    label: "Toolings Delivered",
+    id: "stat-cavities",
+    value: "64",
+    label: "Max Cavity Moulds",
   },
   {
-    id: "stat-tolerance",
-    value: "±0.000",
-    label: "Tolerance (mm)",
+    id: "stat-vmc-bed",
+    value: "2600 mm",
+    label: "Max VMC Envelope",
   },
 ];
 

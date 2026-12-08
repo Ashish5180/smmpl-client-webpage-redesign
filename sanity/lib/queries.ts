@@ -4,7 +4,6 @@ import { HERO_SLIDES, type HeroSlide } from "@/lib/hero-slides";
 import { PRODUCT_CATEGORIES, type ProductCategory } from "@/lib/products";
 import { HOME_STATS, type StatItem } from "@/lib/stats";
 import { CLIENT_ROW_ONE, CLIENT_ROW_TWO, type ClientItem } from "@/lib/clients";
-import { getRecentBlogPosts, type BlogPostPreview } from "@/lib/blog-preview";
 import { siteConfig, type FooterSocial } from "@/lib/site-config";
 import { client } from "./client";
 import { urlFor } from "./image";
@@ -51,7 +50,6 @@ export interface HomePageData {
     rowOne: ClientItem[];
     rowTwo: ClientItem[];
   };
-  posts: BlogPostPreview[];
 }
 
 export const DEFAULT_LEADERS: LeadershipMember[] = [
@@ -111,9 +109,6 @@ export const DEFAULT_INDUSTRIES: IndustryItem[] = [
     href: "/products/plastic-moulds",
   },
 ];
-
-const NEUTRAL_BLUR_DATA_URL =
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
 
 type SanityImageField = SanityImageSource & {
   alt?: string;
@@ -185,16 +180,6 @@ interface RawHomeQueryResult {
     name: string;
     logo?: SanityImageField;
   }>;
-  posts?: Array<{
-    _id: string;
-    title: string;
-    slug?: { current?: string };
-    category: string;
-    publishedAt: string;
-    readingMinutes?: number;
-    excerpt: string;
-    mainImage: SanityImageField;
-  }>;
 }
 
 export const SITE_SETTINGS_QUERY = defineQuery(`
@@ -204,6 +189,21 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     email,
     address,
     socials
+  }
+`);
+
+export const ABOUT_LEADERS_QUERY = defineQuery(`
+  *[_type == "siteSettings" && _id == "siteSettings"][0].leaders[] {
+    _key,
+    name,
+    role,
+    isPrimary,
+    image {
+      asset->{ _id, metadata { lqip } },
+      alt,
+      hotspot,
+      crop
+    }
   }
 `);
 
@@ -276,21 +276,6 @@ export const HOME_PAGE_QUERY = defineQuery(`{
       },
       alt
     }
-  },
-  "posts": *[_type == "post" && defined(mainImage.asset)] | order(publishedAt desc) [0...3] {
-    _id,
-    title,
-    slug,
-    category,
-    publishedAt,
-    readingMinutes,
-    excerpt,
-    mainImage {
-      asset->{ _id, metadata { lqip } },
-      alt,
-      hotspot,
-      crop
-    }
   }
 }`);
 
@@ -347,6 +332,41 @@ export async function getSiteLayoutSettings(): Promise<SiteLayoutData> {
   }
 }
 
+function mapSanityLeaders(rawLeaders?: RawSiteSettings["leaders"]): LeadershipMember[] {
+  const valid = (rawLeaders ?? []).filter((item) => item?.image?.asset);
+  if (valid.length === 0) return [];
+  return valid.map((item) => ({
+    id: item._key,
+    name: item.name,
+    role: item.role,
+    image: urlFor(item.image)
+      .width(720)
+      .height(900)
+      .fit("crop")
+      .auto("format")
+      .quality(85)
+      .url(),
+    alt: item.image?.alt || `${item.name}, ${item.role}`,
+    blurDataURL: item.image?.asset?.metadata?.lqip,
+    isPrimary: Boolean(item.isPrimary),
+  }));
+}
+
+export async function getAboutLeaders(): Promise<LeadershipMember[]> {
+  try {
+    const rawLeaders = await client
+      .withConfig({ useCdn: false })
+      .fetch<RawSiteSettings["leaders"] | null>(
+        ABOUT_LEADERS_QUERY,
+        {},
+        { next: { revalidate: 30, tags: ["siteSettings"] } }
+      );
+    return mapSanityLeaders(rawLeaders ?? undefined);
+  } catch {
+    return [];
+  }
+}
+
 function splitClientsIntoRows(clients: ClientItem[]): {
   rowOne: ClientItem[];
   rowTwo: ClientItem[];
@@ -390,27 +410,9 @@ export async function getHomePageData(): Promise<HomePageData> {
           }))
         : HERO_SLIDES;
 
-    const validLeaders = (data.siteSettings?.leaders ?? []).filter(
-      (item) => item?.image?.asset
-    );
+    const mappedLeaders = mapSanityLeaders(data.siteSettings?.leaders);
     const leaders: LeadershipMember[] =
-      validLeaders.length > 0
-        ? validLeaders.map((item) => ({
-            id: item._key,
-            name: item.name,
-            role: item.role,
-            image: urlFor(item.image)
-              .width(720)
-              .height(900)
-              .fit("crop")
-              .auto("format")
-              .quality(85)
-              .url(),
-            alt: item.image?.alt || `${item.name}, ${item.role}`,
-            blurDataURL: item.image?.asset?.metadata?.lqip,
-            isPrimary: Boolean(item.isPrimary),
-          }))
-        : DEFAULT_LEADERS;
+      mappedLeaders.length > 0 ? mappedLeaders : DEFAULT_LEADERS;
 
     const industries: IndustryItem[] =
       data.industries && data.industries.length > 0
@@ -504,29 +506,6 @@ export async function getHomePageData(): Promise<HomePageData> {
           )
         : { rowOne: CLIENT_ROW_ONE, rowTwo: CLIENT_ROW_TWO };
 
-    const posts: BlogPostPreview[] =
-      data.posts && data.posts.length > 0
-        ? data.posts.map((doc, idx) => ({
-            _id: doc._id,
-            slug: doc.slug?.current || `post-${idx + 1}`,
-            title: doc.title,
-            excerpt: doc.excerpt,
-            image: urlFor(doc.mainImage)
-              .width(1200)
-              .height(900)
-              .fit("crop")
-              .auto("format")
-              .quality(85)
-              .url(),
-            alt: doc.mainImage?.alt || doc.title,
-            blurDataURL:
-              doc.mainImage?.asset?.metadata?.lqip || NEUTRAL_BLUR_DATA_URL,
-            publishedAt: doc.publishedAt,
-            readingMinutes: doc.readingMinutes || 4,
-            category: doc.category,
-          }))
-        : getRecentBlogPosts(3);
-
     return {
       heroSlides,
       leaders,
@@ -534,7 +513,6 @@ export async function getHomePageData(): Promise<HomePageData> {
       products,
       stats,
       clientRows,
-      posts,
     };
   } catch (error) {
     console.error("Failed to fetch homepage data from Sanity, using fallbacks:", error);
@@ -545,7 +523,6 @@ export async function getHomePageData(): Promise<HomePageData> {
       products: PRODUCT_CATEGORIES,
       stats: HOME_STATS,
       clientRows: { rowOne: CLIENT_ROW_ONE, rowTwo: CLIENT_ROW_TWO },
-      posts: getRecentBlogPosts(3),
     };
   }
 }

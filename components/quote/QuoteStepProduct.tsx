@@ -7,8 +7,7 @@ import {
   Cpu,
   Wrench,
   Ruler,
-  Package,
-  CircleDot,
+  ShieldCheck,
   HelpCircle,
 } from "lucide-react";
 import { QUOTE_PRODUCTS, type ProductIconKey } from "@/lib/quote-config";
@@ -21,8 +20,7 @@ const ICON_MAP: Record<
   Cpu,
   Wrench,
   Ruler,
-  Package,
-  CircleDot,
+  ShieldCheck,
   HelpCircle,
 };
 
@@ -56,7 +54,6 @@ export function QuoteStepProduct({
         {QUOTE_PRODUCTS.map((item, idx) => {
           const Icon = ICON_MAP[item.icon];
           const isSelected = selectedProduct === item.id;
-          const isOther = item.id === "Not sure / Other";
           const code = String(idx + 1).padStart(2, "0");
 
           return (
@@ -80,8 +77,6 @@ export function QuoteStepProduct({
               }}
               whileTap={prefersReduced ? undefined : { scale: 0.985 }}
               className={`relative min-h-[72px] p-4 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-action focus-visible:outline-offset-2 ${
-                isOther ? "sm:col-span-2" : ""
-              } ${
                 isSelected
                   ? "border-transparent bg-paper text-ink"
                   : "border-gray-200 bg-paper text-ink hover:border-gray-400"

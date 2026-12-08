@@ -38,7 +38,6 @@ export function DropdownPanel({
 
   // Exact dimensions per dropdown
   const dimensionsMap: Record<string, { width: number; height: number }> = {
-    "About Us": { width: 320, height: 144 },
     Products: { width: 360, height: 336 },
   };
 

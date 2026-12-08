@@ -10,6 +10,7 @@ import {
   type AboutPillar,
 } from "@/lib/about-config";
 import { siteConfig } from "@/lib/site";
+import { getAboutLeaders } from "@/sanity/lib/queries";
 import {
   AboutFactsStrip,
   FadeIn,
@@ -97,10 +98,25 @@ function LeaderPortrait({
   );
 }
 
-export default function AboutUsPage() {
+export const revalidate = 30;
+
+export default async function AboutUsPage() {
   const { hero, leaders, story, facts, lookingAhead, mission, pillars, cta } =
     ABOUT_PAGE_CONFIG;
-  const displayLeaders = leaders.slice(0, 2);
+  const sanityLeaders = await getAboutLeaders();
+  const resolvedLeaders: AboutLeader[] =
+    sanityLeaders.length > 0
+      ? sanityLeaders.map((member) => ({
+          _id: member.id,
+          name: member.name,
+          title: member.role,
+          photo: {
+            url: member.image,
+            alt: member.alt,
+          },
+        }))
+      : leaders;
+  const displayLeaders = resolvedLeaders.slice(0, 2);
 
   return (
     <div className="bg-paper text-ink">

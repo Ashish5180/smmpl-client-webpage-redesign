@@ -65,9 +65,20 @@ export function Hero({ slides }: HeroProps) {
     };
   }, []);
 
-  // Keyboard navigation: left / right arrows
+  // Keyboard navigation: left / right arrows (ignore when typing in inputs or dialogs)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable ||
+          target.closest("dialog"))
+      ) {
+        return;
+      }
       if (e.key === "ArrowLeft") {
         prevSlide();
       } else if (e.key === "ArrowRight") {

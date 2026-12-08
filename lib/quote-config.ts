@@ -8,8 +8,7 @@ export type ProductIconKey =
   | "Cpu"
   | "Wrench"
   | "Ruler"
-  | "Package"
-  | "CircleDot"
+  | "ShieldCheck"
   | "HelpCircle";
 
 export interface QuoteProductOption {
@@ -50,8 +49,7 @@ export const QUOTE_PRODUCTS: QuoteProductOption[] = [
   { id: "Casting Dies", label: "Casting Dies", icon: "Cpu" },
   { id: "Casting Spares", label: "Casting Spares", icon: "Wrench" },
   { id: "Sheet Metal Tool", label: "Sheet Metal Tool", icon: "Ruler" },
-  { id: "Industry Spares", label: "Industry Spares", icon: "Package" },
-  { id: "Rubber Moulds", label: "Rubber Moulds", icon: "CircleDot" },
+  { id: "Chrome Plating", label: "Chrome Plating", icon: "ShieldCheck" },
   { id: "Not sure / Other", label: "Not sure / Other", icon: "HelpCircle" },
 ];
 

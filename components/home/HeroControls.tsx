@@ -30,9 +30,9 @@ export function HeroControls({
 
   return (
     <>
-      {/* 1. Progress-line indicators: anchored bottom-center */}
+      {/* 1. Progress-line indicators: hidden on narrow mobile to avoid overlapping bottom-right controls */}
       <div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"
+        className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-20 items-center gap-2"
         role="tablist"
         aria-label="Slide selectors"
       >
@@ -93,7 +93,7 @@ export function HeroControls({
           type="button"
           onClick={onTogglePause}
           aria-label={isPaused ? "Play slide rotation" : "Pause slide rotation"}
-          className="w-8 h-8 rounded-full bg-white hover:bg-neutral-50 border border-black/10 text-ink shadow-sm flex items-center justify-center transition-colors active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-ink"
+          className="w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-neutral-50 border border-black/10 text-ink shadow-sm flex items-center justify-center transition-colors active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-ink"
         >
           {isPaused ? (
             <Play className="w-3 h-3 text-ink fill-current translate-x-0.5" />
@@ -107,7 +107,7 @@ export function HeroControls({
           type="button"
           onClick={onPrev}
           aria-label="Previous slide"
-          className="w-8 h-8 rounded-full bg-white hover:bg-neutral-50 border border-black/10 text-ink shadow-sm flex items-center justify-center transition-colors active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-ink"
+          className="w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-neutral-50 border border-black/10 text-ink shadow-sm flex items-center justify-center transition-colors active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-ink"
         >
           <ChevronLeft className="w-3.5 h-3.5 text-ink" />
         </button>
@@ -117,7 +117,7 @@ export function HeroControls({
           type="button"
           onClick={onNext}
           aria-label="Next slide"
-          className="w-8 h-8 rounded-full bg-white hover:bg-neutral-50 border border-black/10 text-ink shadow-sm flex items-center justify-center transition-colors active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-ink"
+          className="w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-neutral-50 border border-black/10 text-ink shadow-sm flex items-center justify-center transition-colors active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-ink"
         >
           <ChevronRight className="w-3.5 h-3.5 text-ink" />
         </button>

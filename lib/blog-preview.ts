@@ -3,6 +3,11 @@
  * TODO(client): Replace placeholder titles, excerpts, dates, and images with published SMMIPL articles.
  */
 
+export interface BlogFallbackSection {
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface BlogPostPreview {
   _id: string;
   slug: string;
@@ -14,6 +19,7 @@ export interface BlogPostPreview {
   publishedAt: string; // ISO date YYYY-MM-DD
   readingMinutes: number;
   category: string;
+  fallbackSections?: BlogFallbackSection[];
 }
 
 // Flat neutral-gray 1x1 PNG blur placeholder (replaces Sanity LQIP until real images arrive)
@@ -42,6 +48,21 @@ export const BLOG_POSTS: BlogPostPreview[] = [
     publishedAt: "2026-01-06",
     readingMinutes: 4,
     category: "Die Engineering",
+    fallbackSections: [
+      {
+        heading: "Why Thermal Imbalance Shortens Die Life",
+        paragraphs: [
+          "In high-pressure aluminium die casting, hot spots near thick bosses and gate transitions create steep cyclic temperature gradients on every shot. Over thousands of cycles, uneven expansion drives heat-checking cracks and premature core erosion.",
+          "Combining balanced water-cooling circuits—machined cleanly with in-house deep-hole gun drilling—with targeted thermal isolation protects parting lines and keeps dimensional scatter tight across long OEM production runs.",
+        ],
+      },
+      {
+        heading: "Tool-Room Checks Before Hardening",
+        paragraphs: [
+          "Before vacuum heat treatment of H13 inserts, verifying cooling channel wall thickness, baffle clearance, and flow-path symmetry prevents localized boiling and stabilizes shot-to-shot cycle time.",
+        ],
+      },
+    ],
   },
   {
     _id: "blog-02",
@@ -56,6 +77,21 @@ export const BLOG_POSTS: BlogPostPreview[] = [
     publishedAt: "2025-12-14",
     readingMinutes: 5,
     category: "Injection Moulding",
+    fallbackSections: [
+      {
+        heading: "Balancing Flow Across Multi-Cavity Layouts",
+        paragraphs: [
+          "When scaling up to 16, 32, or 64 cavities, minor pressure imbalances across runner drops quickly appear as short shots or flash at the parting line. Naturally balanced runner geometry and sequential valve-gate timing help ensure every cavity fills uniformly.",
+          "For multi-drop hot runner moulds, matching thermal profile and gate vestige geometry to the polymer grade avoids cosmetic witness marks on visible automotive and appliance parts.",
+        ],
+      },
+      {
+        heading: "Steel Selection & Venting Discipline",
+        paragraphs: [
+          "Selecting insert steel hardness alongside staged venting depths at flow-front knit zones protects thin-walled ribs from diesel burn while extending maintenance intervals.",
+        ],
+      },
+    ],
   },
   {
     _id: "blog-03",
@@ -70,6 +106,15 @@ export const BLOG_POSTS: BlogPostPreview[] = [
     publishedAt: "2025-11-22",
     readingMinutes: 3,
     category: "Fixtures & Gauges",
+    fallbackSections: [
+      {
+        heading: "Datum Stability on High-Volume Lines",
+        paragraphs: [
+          "A checking fixture is only as reliable as its primary 3-2-1 datum scheme. Hardened locating pins, wear-resistant rest pads, and repeatable toggle clamps ensure operators and quality inspectors verify stamped profiles identically across shifts.",
+          "Separating dedicated trimming fixtures and shrinkage verification gauges keeps post-forming inspection fast without interrupting main tandem press uptime.",
+        ],
+      },
+    ],
   },
 ];
 

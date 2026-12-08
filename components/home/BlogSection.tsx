@@ -3,19 +3,15 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import {
-  BLOG_SECTION_HEADER,
-  getRecentBlogPosts,
-  type BlogPostPreview,
-} from "@/lib/blog-preview";
+import { BLOG_SECTION_HEADER, type BlogPostPreview } from "@/lib/blog-preview";
 import { BlogPanels } from "./BlogPanels";
 
 interface BlogSectionProps {
   posts?: BlogPostPreview[];
 }
 
-export function BlogSection({ posts }: BlogSectionProps) {
-  const recentPosts = posts && posts.length > 0 ? posts : getRecentBlogPosts(3);
+export function BlogSection({ posts = [] }: BlogSectionProps) {
+  const recentPosts = posts.slice(0, 3);
 
   return (
     <section
@@ -55,7 +51,13 @@ export function BlogSection({ posts }: BlogSectionProps) {
           </div>
         </Reveal>
 
-        <BlogPanels posts={recentPosts} />
+        {recentPosts.length > 0 ? (
+          <BlogPanels posts={recentPosts} />
+        ) : (
+          <p className="py-12 text-neutral-600 text-base font-body border-t border-line">
+            Articles published in Sanity Studio will appear here automatically.
+          </p>
+        )}
       </Container>
     </section>
   );

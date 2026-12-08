@@ -33,12 +33,12 @@ export function MaskedHeadline({
         return (
           <span
             key={`${word}-${idx}`}
-            className="inline-block overflow-hidden align-bottom mr-[0.24em] last:mr-0"
+            className="inline-block overflow-hidden align-bottom pt-[0.06em] -mt-[0.06em] pb-[0.22em] -mb-[0.22em] mr-[0.24em] last:mr-0"
           >
             <motion.span
               className={`inline-block ${isHighlighted ? "text-brand" : ""}`}
               initial={
-                prefersReduced ? { opacity: 0 } : { y: "105%", opacity: 0 }
+                prefersReduced ? { opacity: 0 } : { y: "115%", opacity: 0 }
               }
               animate={{ y: 0, opacity: 1 }}
               transition={{
