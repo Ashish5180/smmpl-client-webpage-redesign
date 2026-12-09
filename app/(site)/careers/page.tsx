@@ -5,30 +5,78 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FadeIn, MaskedHeadline } from "@/components/about/AboutMotion";
 import { CareersBoard } from "@/components/careers/CareersBoard";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CAREERS_CONFIG } from "@/lib/careers-config";
 import { siteConfig } from "@/lib/site";
 
+const CAREERS_TITLE = `Tool Room & CNC Engineering Careers | ${siteConfig.name}`;
+const CAREERS_DESCRIPTION =
+  "Hiring VMC CNC programmers, mould designers, EDM & wire-cut operators, fitters, and quality engineers at SMMIPL IMT Manesar, Gurugram.";
+
 export const metadata: Metadata = {
-  title: `Careers & Tool Room Openings | ${siteConfig.name}`,
-  description:
-    "Explore tool room and engineering roles at SMMIPL in IMT Manesar, Gurugram — VMC CNC programmers, mould designers, EDM & wire-cut operators, fitters, and quality engineers.",
+  title: CAREERS_TITLE,
+  description: CAREERS_DESCRIPTION,
   alternates: {
     canonical: "/careers",
   },
   openGraph: {
-    title: `Careers & Tool Room Openings | ${siteConfig.name}`,
-    description:
-      "Join SMMIPL's IMT Manesar tool room and engineering team building precision moulds, casting dies, and fixtures.",
+    title: CAREERS_TITLE,
+    description: CAREERS_DESCRIPTION,
     url: "/careers",
     type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.name,
+  },
+  twitter: {
+    card: "summary",
+    title: CAREERS_TITLE,
+    description: CAREERS_DESCRIPTION,
   },
 };
 
 export default function CareersPage() {
   const { hero, departments, roles } = CAREERS_CONFIG;
+  const baseUrl = siteConfig.url.replace(/\/$/, "");
+
+  const careersStructuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Careers", item: `${baseUrl}/careers` },
+      ],
+    },
+    ...roles.map((role) => ({
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      title: role.title,
+      description: `${role.summary} Requirements: ${role.requirements.join("; ")}.`,
+      employmentType: "FULL_TIME",
+      hiringOrganization: {
+        "@type": "Organization",
+        name: siteConfig.legalName,
+        sameAs: baseUrl,
+      },
+      jobLocation: {
+        "@type": "Place",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: siteConfig.contact.address,
+          addressLocality: "IMT Manesar, Gurugram",
+          addressRegion: "Haryana",
+          postalCode: "122052",
+          addressCountry: "IN",
+        },
+      },
+      experienceRequirements: role.experience,
+      url: `${baseUrl}/careers`,
+    })),
+  ];
 
   return (
     <div className="bg-paper text-ink">
+      <JsonLd data={careersStructuredData} />
       {/* SECTION 1: QUIET EDITORIAL HERO */}
       <section
         aria-labelledby="careers-hero-heading"

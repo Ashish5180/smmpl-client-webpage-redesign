@@ -5,32 +5,82 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FadeIn, MaskedHeadline } from "@/components/about/AboutMotion";
 import { BlogArchive } from "@/components/blog/BlogArchive";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site";
 import { getAllBlogPosts } from "@/sanity/lib/blog";
 
 export const revalidate = 30;
 
-export const metadata: Metadata = {
-  title: `Journal & Engineering Notes | ${siteConfig.name}`,
-  description:
-    "Technical articles and manufacturing insights from SMMIPL on HPDC die life, multi-cavity injection moulds, checking fixtures, and precision tool room practices.",
-  alternates: {
-    canonical: "/blog",
-  },
-  openGraph: {
-    title: `Journal & Engineering Notes | ${siteConfig.name}`,
-    description:
-      "Practical insights on die engineering, injection moulding, and tool room precision from IMT Manesar.",
-    url: "/blog",
-    type: "website",
-  },
-};
+const BLOG_TITLE = `Mould & Die Engineering Blog | ${siteConfig.name}`;
+const BLOG_DESCRIPTION =
+  "Technical articles from SMMIPL on HPDC die life, multi-cavity injection moulds, checking fixtures, and IMT Manesar precision tool room practices.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const posts = await getAllBlogPosts();
+  const ogImages = posts
+    .map((p) => p.image)
+    .filter((u) => u.startsWith("http"))
+    .slice(0, 3)
+    .map((url) => ({ url }));
+
+  return {
+    title: BLOG_TITLE,
+    description: BLOG_DESCRIPTION,
+    alternates: {
+      canonical: "/blog",
+    },
+    openGraph: {
+      title: BLOG_TITLE,
+      description: BLOG_DESCRIPTION,
+      url: "/blog",
+      type: "website",
+      locale: "en_IN",
+      siteName: siteConfig.name,
+      ...(ogImages.length > 0 ? { images: ogImages } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: BLOG_TITLE,
+      description: BLOG_DESCRIPTION,
+      ...(ogImages.length > 0 ? { images: ogImages.map((i) => i.url) } : {}),
+    },
+  };
+}
 
 export default async function BlogPage() {
   const posts = await getAllBlogPosts();
+  const baseUrl = siteConfig.url.replace(/\/$/, "");
+
+  const blogStructuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${baseUrl}/blog` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      name: BLOG_TITLE,
+      description: BLOG_DESCRIPTION,
+      url: `${baseUrl}/blog`,
+      publisher: { "@type": "Organization", name: siteConfig.legalName },
+      blogPost: posts.slice(0, 10).map((post) => ({
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.excerpt,
+        datePublished: post.publishedAt,
+        url: `${baseUrl}/blog/${post.slug}`,
+        ...(post.image.startsWith("http") ? { image: post.image } : {}),
+      })),
+    },
+  ];
 
   return (
     <div className="bg-paper text-ink">
+      <JsonLd data={blogStructuredData} />
       {/* SECTION 1: QUIET JOURNAL MASTHEAD */}
       <section
         aria-labelledby="blog-hero-heading"

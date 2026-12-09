@@ -13,6 +13,7 @@ import {
 } from "@/lib/hero-slides";
 import { HeroControls } from "./HeroControls";
 import { HeroStats } from "./HeroStats";
+import { sanityImageLoader } from "@/sanity/lib/image";
 
 interface HeroProps {
   slides?: HeroSlide[];
@@ -193,9 +194,10 @@ export function Hero({ slides }: HeroProps) {
                   src={slide.image}
                   alt={slide.alt}
                   fill
-                  sizes="100vw"
+                  sizes="(max-width: 1440px) 96vw, 1440px"
                   priority={idx === 0}
                   fetchPriority={idx === 0 ? "high" : "auto"}
+                  loader={slide.image.startsWith("https://cdn.sanity.io") ? sanityImageLoader : undefined}
                   unoptimized={slide.image.endsWith(".svg")}
                   placeholder={slide.blurDataURL ? "blur" : "empty"}
                   blurDataURL={slide.blurDataURL}

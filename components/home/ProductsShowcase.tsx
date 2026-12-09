@@ -95,7 +95,7 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
                 <div className="flex items-baseline gap-6 xl:gap-8">
                   <span
                     className={`font-mono text-xs tabular-nums transition-colors duration-200 ${
-                      isActive ? "text-brand font-medium" : "text-gray-400"
+                      isActive ? "text-brand-dark font-medium" : "text-neutral-600"
                     }`}
                   >
                     {product.number}

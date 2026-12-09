@@ -5,32 +5,75 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FadeIn, MaskedHeadline } from "@/components/about/AboutMotion";
 import { ClientsShowcaseGrid } from "@/components/clients/ClientsShowcaseGrid";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site";
 import { getClientsPageData } from "@/sanity/lib/clients";
 
 export const revalidate = 30;
 
+const CLIENTS_TITLE = `OEM Clients & Manufacturing Partners | ${siteConfig.name}`;
+const CLIENTS_DESCRIPTION =
+  "Explore the OEMs and manufacturing leaders partnering with SMMIPL for precision plastic moulds, HPDC/LPDC dies, sheet metal tools, and checking fixtures.";
+
 export const metadata: Metadata = {
-  title: `Our Clients & OEM Partners | ${siteConfig.name}`,
-  description:
-    "Explore the OEMs and manufacturing leaders who partner with SMMIPL for precision plastic moulds, HPDC/LPDC dies, sheet metal tools, and checking fixtures.",
+  title: CLIENTS_TITLE,
+  description: CLIENTS_DESCRIPTION,
   alternates: {
     canonical: "/clients",
   },
   openGraph: {
-    title: `Our Clients & OEM Partners | ${siteConfig.name}`,
-    description:
-      "Long-term precision tooling partnerships built on repeatability, cycle-time control, and reliable delivery.",
+    title: CLIENTS_TITLE,
+    description: CLIENTS_DESCRIPTION,
     url: "/clients",
     type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.name,
+  },
+  twitter: {
+    card: "summary",
+    title: CLIENTS_TITLE,
+    description: CLIENTS_DESCRIPTION,
   },
 };
 
 export default async function ClientsPage() {
   const { clients, stats } = await getClientsPageData();
+  const baseUrl = siteConfig.url.replace(/\/$/, "");
+
+  const clientsStructuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Our Clients", item: `${baseUrl}/clients` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: CLIENTS_TITLE,
+      description: CLIENTS_DESCRIPTION,
+      url: `${baseUrl}/clients`,
+      ...(clients.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: clients.map((c, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: c.name,
+                ...(c.website ? { url: c.website } : {}),
+              })),
+            },
+          }
+        : {}),
+    },
+  ];
 
   return (
     <div className="bg-paper text-ink">
+      <JsonLd data={clientsStructuredData} />
       {/* SECTION 1: QUIET EDITORIAL HERO */}
       <section
         aria-labelledby="clients-hero-heading"

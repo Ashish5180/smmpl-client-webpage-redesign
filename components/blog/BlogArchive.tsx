@@ -85,7 +85,7 @@ export function BlogArchive({ posts }: BlogArchiveProps) {
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-3 text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-brand font-semibold">
+                  <span className="inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-brand-dark font-semibold">
                     <span className="w-1.5 h-1.5 rounded-full bg-brand" />
                     Latest Dispatch
                   </span>
@@ -246,7 +246,7 @@ export function BlogArchive({ posts }: BlogArchiveProps) {
                     {/* Copy & Meta (7 cols) */}
                     <div className="md:col-span-7">
                       <div className="flex flex-wrap items-center gap-3 text-xs">
-                        <span className="font-mono text-brand font-medium tabular-nums">
+                        <span className="font-mono text-brand-dark font-medium tabular-nums">
                           {issueNumber}
                         </span>
                         <span className="text-neutral-300" aria-hidden="true">

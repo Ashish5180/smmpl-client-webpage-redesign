@@ -99,7 +99,7 @@ export function QuoteStepProduct({
               <div className="relative z-10 flex items-center gap-3.5">
                 <span
                   className={`font-mono text-[11px] tabular-nums transition-colors ${
-                    isSelected ? "text-brand font-semibold" : "text-gray-400"
+                    isSelected ? "text-brand-dark font-semibold" : "text-neutral-600"
                   }`}
                 >
                   {code}

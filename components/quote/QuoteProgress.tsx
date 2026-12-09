@@ -48,10 +48,10 @@ export function QuoteProgress({
               <span
                 className={`block font-mono text-[10px] tabular-nums transition-colors duration-200 ${
                   isCurrent
-                    ? "text-brand font-semibold"
+                    ? "text-brand-dark font-semibold"
                     : isCompleted
                       ? "text-ink font-medium"
-                      : "text-gray-400"
+                      : "text-neutral-600"
                 }`}
               >
                 0{item.number}

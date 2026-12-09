@@ -250,7 +250,7 @@ export function CareersBoard({ roles, departments }: CareersBoardProps) {
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted">
-                        <span className="text-brand font-medium tabular-nums">
+                        <span className="text-brand-dark font-medium tabular-nums">
                           {role.code}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -349,7 +349,7 @@ export function CareersBoard({ roles, departments }: CareersBoardProps) {
                       : "sm:px-6"
                 }`}
               >
-                <span className="font-mono text-xs text-brand font-semibold tabular-nums">
+                <span className="font-mono text-xs text-brand-dark font-semibold tabular-nums">
                   {step.number}
                 </span>
                 <h3 className="mt-2 font-heading font-semibold text-base text-ink">

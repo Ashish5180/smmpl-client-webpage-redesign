@@ -9,6 +9,7 @@ import {
   type AboutLeader,
   type AboutPillar,
 } from "@/lib/about-config";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site";
 import { getAboutLeaders } from "@/sanity/lib/queries";
 import {
@@ -18,19 +19,28 @@ import {
 } from "@/components/about/AboutMotion";
 import { MissionScroll } from "@/components/about/MissionScroll";
 
+const ABOUT_TITLE = `About ${siteConfig.name} — IMT Manesar Tool Room & Mould Manufacturer`;
+const ABOUT_DESCRIPTION =
+  "Shri Maruti Moulds India Private Limited (SMMIPL): IMT Manesar tool room manufacturing precision injection moulds, casting dies, and tooling fixtures.";
+
 export const metadata: Metadata = {
-  title: `About Us — Our Story | ${siteConfig.name}`,
-  description:
-    "Learn about Shri Maruti Moulds India Private Limited (SMMIPL) — our 6,500 sq ft IMT Manesar tool room, precision engineering capabilities, leadership, and OEM tooling partnerships.",
+  title: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
   alternates: {
     canonical: "/about-us",
   },
   openGraph: {
-    title: `About Us — Our Story | ${siteConfig.name}`,
-    description:
-      "One of India's leading commercial tool rooms in IMT Manesar, Gurugram, serving automotive and engineering OEMs.",
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
     url: "/about-us",
     type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.name,
+  },
+  twitter: {
+    card: "summary",
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
   },
 };
 
@@ -117,9 +127,34 @@ export default async function AboutUsPage() {
         }))
       : leaders;
   const displayLeaders = resolvedLeaders.slice(0, 2);
+  const baseUrl = siteConfig.url.replace(/\/$/, "");
+
+  const aboutStructuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+        { "@type": "ListItem", position: 2, name: "About Us", item: `${baseUrl}/about-us` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      name: ABOUT_TITLE,
+      description: ABOUT_DESCRIPTION,
+      url: `${baseUrl}/about-us`,
+      about: {
+        "@type": "Organization",
+        "@id": `${baseUrl}/#organization`,
+        name: siteConfig.legalName,
+      },
+    },
+  ];
 
   return (
     <div className="bg-paper text-ink">
+      <JsonLd data={aboutStructuredData} />
       {/* SECTION 1: PAGE HERO */}
       <section
         aria-labelledby="about-hero-heading"

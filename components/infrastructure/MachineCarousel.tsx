@@ -337,7 +337,7 @@ export function MachineCarousel({ machines, categories }: MachineCarouselProps) 
                 <p className="mt-1 font-mono text-xl sm:text-2xl font-medium text-ink tabular-nums">
                   {currentMachine.bedSize}
                   {currentMachine.capacity && (
-                    <span className="ml-2 text-brand font-semibold">
+                    <span className="ml-2 text-brand-dark font-semibold">
                       ({currentMachine.capacity})
                     </span>
                   )}
@@ -462,7 +462,7 @@ export function MachineCarousel({ machines, categories }: MachineCarouselProps) 
                           isCurrent ? "bg-brand/[0.04]" : "hover:bg-neutral-50"
                         }`}
                       >
-                        <td className="py-3.5 pr-4 font-mono text-xs tabular-nums text-brand font-medium">
+                        <td className="py-3.5 pr-4 font-mono text-xs tabular-nums text-brand-dark font-medium">
                           {machine.code}
                         </td>
                         <td className="py-3.5 px-4">

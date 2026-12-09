@@ -72,20 +72,8 @@ export function FadeIn({
   const target = { opacity: 1, y: 0 };
 
   if (immediate) {
-    return (
-      <motion.div
-        initial={initial}
-        animate={target}
-        transition={{
-          duration: prefersReduced ? 0.15 : 0.5,
-          ease: EASE_OUT,
-          delay: prefersReduced ? 0 : delay,
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
+    // Render hero copy immediately visible so SSR first paint isn't delayed for LCP
+    return <div className={className}>{children}</div>;
   }
 
   return (

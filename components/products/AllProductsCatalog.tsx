@@ -97,7 +97,7 @@ export function AllProductsCatalog({ categories }: AllProductsCatalogProps) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-xs text-brand font-medium tabular-nums">
+                    <span className="font-mono text-xs text-brand-dark font-medium tabular-nums">
                       {category.number}
                     </span>
                     {category.gallery.length > 0 && (

@@ -142,7 +142,7 @@ export function ProductGalleryShowcase({
 
           <figcaption className="lg:col-span-4 pb-2 border-b border-line">
             <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-xs text-brand font-medium tabular-nums">
+              <span className="font-mono text-xs text-brand-dark font-medium tabular-nums">
                 01
               </span>
               {leadPhoto.tag && (
@@ -222,7 +222,7 @@ export function ProductGalleryShowcase({
                   <figcaption className="mt-4 pt-3 border-t border-line">
                     <div className="flex items-baseline justify-between gap-3">
                       <div className="flex items-baseline gap-2.5 min-w-0">
-                        <span className="font-mono text-xs text-brand tabular-nums shrink-0">
+                        <span className="font-mono text-xs text-brand-dark tabular-nums shrink-0">
                           {numLabel}
                         </span>
                         <span className="font-heading font-semibold text-base text-ink truncate">

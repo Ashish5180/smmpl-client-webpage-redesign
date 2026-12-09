@@ -9,7 +9,13 @@ interface ClientsMarqueeProps {
 
 function ClientLogoBadge({ client }: { client: ClientItem }) {
   return (
-    <div className="h-10 shrink-0 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-[opacity,filter] duration-200 flex items-center">
+    <div
+      className={`h-10 shrink-0 transition-[opacity,filter] duration-200 flex items-center ${
+        client.logo
+          ? "grayscale opacity-60 hover:grayscale-0 hover:opacity-100"
+          : "opacity-95"
+      }`}
+    >
       {client.logo ? (
         <Image
           src={client.logo.url}
@@ -20,7 +26,7 @@ function ClientLogoBadge({ client }: { client: ClientItem }) {
           className="h-10 w-auto object-contain"
         />
       ) : (
-        <span className="inline-flex items-center justify-center h-10 px-6 rounded-full border border-line bg-paper text-sm font-medium text-neutral-500 whitespace-nowrap select-none">
+        <span className="inline-flex items-center justify-center h-10 px-6 rounded-full border border-line bg-paper text-sm font-medium text-neutral-700 whitespace-nowrap select-none">
           {client.name}
         </span>
       )}

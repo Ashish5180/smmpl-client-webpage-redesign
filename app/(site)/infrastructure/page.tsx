@@ -6,23 +6,33 @@ import { Container } from "@/components/ui/Container";
 import { FadeIn, MaskedHeadline } from "@/components/about/AboutMotion";
 import { MachineCarousel } from "@/components/infrastructure/MachineCarousel";
 import { FacilityShowcase } from "@/components/infrastructure/FacilityShowcase";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { INFRASTRUCTURE_CONFIG } from "@/lib/infrastructure-config";
 import { siteConfig } from "@/lib/site";
 import { getInfrastructureData } from "@/sanity/lib/infrastructure";
 
+const INFRA_TITLE = `CNC VMC Tool Room & Mould Infrastructure | ${siteConfig.name}`;
+const INFRA_DESCRIPTION =
+  "IMT Manesar tool room: Phillips, STM, Cosmos & Zonjet VMCs up to 2600x1400x800 mm, 1-Ton EDM, Wire Cut, Gun Drill & 64-cavity mould lines.";
+
 export const metadata: Metadata = {
-  title: `Infrastructure & Tool Room Machinery | ${siteConfig.name}`,
-  description:
-    "Explore SMMIPL's IMT Manesar tool room infrastructure: Phillips, STM, Cosmos & Zonjet VMCs up to 2600x1400x800 mm, 1-Ton EDM & Wire Cut, Gun Drill, and 64-cavity mould capabilities.",
+  title: INFRA_TITLE,
+  description: INFRA_DESCRIPTION,
   alternates: {
     canonical: "/infrastructure",
   },
   openGraph: {
-    title: `Infrastructure & Tool Room Machinery | ${siteConfig.name}`,
-    description:
-      "Large-bed CNC VMCs, 1-ton EDM & Wire Cut, deep-hole cooling gun drill, and end-to-end mould manufacturing capabilities.",
+    title: INFRA_TITLE,
+    description: INFRA_DESCRIPTION,
     url: "/infrastructure",
     type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.name,
+  },
+  twitter: {
+    card: "summary",
+    title: INFRA_TITLE,
+    description: INFRA_DESCRIPTION,
   },
 };
 
@@ -50,9 +60,38 @@ export default async function InfrastructurePage() {
   const { machines, facilities } = await getInfrastructureData();
   const { hero, machinesHeader, facilitiesHeader, strengthsHeader, strengths, cta } =
     INFRASTRUCTURE_CONFIG;
+  const baseUrl = siteConfig.url.replace(/\/$/, "");
+
+  const infraStructuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Infrastructure", item: `${baseUrl}/infrastructure` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: INFRA_TITLE,
+      description: INFRA_DESCRIPTION,
+      url: `${baseUrl}/infrastructure`,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: machines.map((m, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: `${m.brand} ${m.machineType} (${m.highlightSpec})`,
+          description: m.scope,
+        })),
+      },
+    },
+  ];
 
   return (
     <div className="bg-paper text-ink">
+      <JsonLd data={infraStructuredData} />
       {/* SECTION 1: QUIET ARCHITECTURAL HERO */}
       <section
         aria-labelledby="infra-hero-heading"
@@ -217,7 +256,7 @@ export default async function InfrastructurePage() {
                     <FadeIn delay={idx * 0.025}>
                       <div className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
                         <div className="flex items-baseline gap-5">
-                          <span className="font-mono text-xs text-brand tabular-nums shrink-0">
+                          <span className="font-mono text-xs text-brand-dark tabular-nums shrink-0">
                             {item.number}
                           </span>
                           <span className="font-heading font-semibold text-lg sm:text-xl text-ink tracking-tight">

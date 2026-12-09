@@ -131,7 +131,7 @@ export function FacilityShowcase({ facilities }: FacilityShowcaseProps) {
                     {item.caption}
                   </p>
                 </div>
-                <span className="font-mono text-xs text-brand shrink-0">
+                <span className="font-mono text-xs text-brand-dark shrink-0">
                   {item.highlightTag}
                 </span>
               </div>

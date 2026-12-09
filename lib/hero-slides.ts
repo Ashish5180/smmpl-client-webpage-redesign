@@ -32,12 +32,12 @@ export interface HeroContentConfig {
 }
 
 export const HERO_CONTENT: HeroContentConfig = {
-  eyebrow: "Precision Manufacturing",
-  headlineLine1: "Engineered for ",
-  highlightWord: "Perfection",
+  eyebrow: "Precision Manufacturing · IMT Manesar",
+  headlineLine1: "Precision ",
+  highlightWord: "Moulds & Dies",
   headlineLine2: "Built to Last",
   subtext:
-    "High-precision injection moulds, casting dies and tooling for demanding manufacturing.",
+    "Plastic injection moulds, HPDC/LPDC casting dies, casting spares, sheet metal tooling, and chrome plating.",
   ctaLabel: "Get a Quote",
   ctaHref: "/contact",
   secondaryCtaLabel: "Explore Products",

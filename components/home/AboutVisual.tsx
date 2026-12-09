@@ -62,7 +62,7 @@ export function AboutVisual({ className, leaders }: AboutVisualProps) {
                   </h3>
                   <p
                     className={`font-mono text-xs font-semibold uppercase tracking-wider mt-0.5 ${
-                      leader.isPrimary ? "text-brand" : "text-neutral-600"
+                      leader.isPrimary ? "text-brand-dark" : "text-neutral-600"
                     }`}
                   >
                     {leader.role}

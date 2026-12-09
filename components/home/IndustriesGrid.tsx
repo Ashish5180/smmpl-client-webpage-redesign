@@ -106,7 +106,7 @@ export function IndustriesGrid({ industries }: IndustriesGridProps) {
                 </h3>
 
                 {/* Specs Headline */}
-                <p className="font-mono text-xs text-brand font-semibold mb-2.5">
+                <p className="font-mono text-xs text-brand-dark font-semibold mb-2.5">
                   {industry.specs}
                 </p>
 

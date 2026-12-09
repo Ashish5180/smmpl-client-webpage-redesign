@@ -31,7 +31,7 @@ export function TrustedSection({ stats, clientRows }: TrustedSectionProps) {
         {/* Centered Header */}
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-14 md:mb-16">
-            <p className="eyebrow text-brand mb-3 font-semibold">
+            <p className="eyebrow text-brand-dark mb-3 font-semibold">
               {TRUSTED_HEADER.eyebrow}
             </p>
             <h2

@@ -57,9 +57,17 @@ export async function generateMetadata({
       description: product.seoDescription || product.description,
       url: `/products/${product.slug}`,
       type: "website",
+      locale: "en_IN",
+      siteName: siteConfig.name,
       ...(ogUrls.length > 0
         ? { images: ogUrls.slice(0, 6).map((url) => ({ url })) }
         : {}),
+    },
+    twitter: {
+      card: ogUrls.length > 0 ? "summary_large_image" : "summary",
+      title: product.seoTitle,
+      description: product.seoDescription || product.description,
+      ...(ogUrls.length > 0 ? { images: ogUrls.slice(0, 1) } : {}),
     },
   };
 }
@@ -340,7 +348,7 @@ export default async function ProductDetailPage({
                     className="group py-5 flex items-center justify-between gap-6 hover:text-brand-dark transition-colors focus-visible:outline-2 focus-visible:outline-brand-action focus-visible:outline-offset-2"
                   >
                     <div className="flex items-baseline gap-5">
-                      <span className="font-mono text-xs text-brand tabular-nums shrink-0">
+                      <span className="font-mono text-xs text-brand-dark tabular-nums shrink-0">
                         {sib.number}
                       </span>
                       <span className="font-heading font-semibold text-lg sm:text-xl text-ink group-hover:text-brand-dark transition-colors">

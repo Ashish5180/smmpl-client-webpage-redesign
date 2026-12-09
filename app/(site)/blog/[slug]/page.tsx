@@ -8,6 +8,7 @@ import type { SanityImageSource } from "@sanity/image-url";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { formatBlogDate } from "@/lib/blog-preview";
 import { siteConfig } from "@/lib/site";
 import { getAllBlogSlugs, getBlogPostBySlug } from "@/sanity/lib/blog";
@@ -34,8 +35,10 @@ export async function generateMetadata({
     };
   }
 
+  const ogImage = post.image.startsWith("http") ? [{ url: post.image }] : undefined;
+
   return {
-    title: `${post.title} | ${siteConfig.name} Journal`,
+    title: `${post.title} | ${siteConfig.name}`,
     description: post.excerpt,
     alternates: {
       canonical: `/blog/${post.slug}`,
@@ -45,8 +48,16 @@ export async function generateMetadata({
       description: post.excerpt,
       url: `/blog/${post.slug}`,
       type: "article",
+      locale: "en_IN",
+      siteName: siteConfig.name,
       publishedTime: post.publishedAt,
-      images: post.image.startsWith("http") ? [{ url: post.image }] : undefined,
+      images: ogImage,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: ogImage?.map((i) => i.url),
     },
   };
 }
@@ -163,8 +174,46 @@ export default async function BlogArticlePage({
     notFound();
   }
 
+  const baseUrl = siteConfig.url.replace(/\/$/, "");
+  const postUrl = `${baseUrl}/blog/${post.slug}`;
+
+  const articleStructuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${baseUrl}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.publishedAt,
+      mainEntityOfPage: postUrl,
+      articleSection: post.category,
+      ...(post.image.startsWith("http") ? { image: [post.image] } : {}),
+      author: {
+        "@type": "Organization",
+        name: siteConfig.legalName,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: siteConfig.legalName,
+        logo: {
+          "@type": "ImageObject",
+          url: `${baseUrl}/logo/smmipl.svg`,
+        },
+      },
+    },
+  ];
+
   return (
     <div className="bg-paper text-ink">
+      <JsonLd data={articleStructuredData} />
       <ReadingProgressBar />
 
       {/* ARTICLE HEADER */}
@@ -199,7 +248,7 @@ export default async function BlogArticlePage({
 
             <div className="max-w-4xl">
               <div className="flex flex-wrap items-center gap-3 text-xs">
-                <span className="inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-brand font-semibold">
+                <span className="inline-flex items-center gap-1.5 font-mono uppercase tracking-wider text-brand-dark font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand" />
                   {post.category}
                 </span>
@@ -383,7 +432,7 @@ export default async function BlogArticlePage({
                   }`}
                 >
                   <div className="flex items-center gap-3 text-xs font-mono">
-                    <span className="text-brand font-medium">
+                    <span className="text-brand-dark font-medium">
                       {item.category}
                     </span>
                     <span className="text-neutral-300" aria-hidden="true">

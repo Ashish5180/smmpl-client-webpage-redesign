@@ -34,7 +34,15 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       url: "/products",
       type: "website",
+      locale: "en_IN",
+      siteName: siteConfig.name,
       ...(ogImages.length > 0 ? { images: ogImages } : {}),
+    },
+    twitter: {
+      card: ogImages.length > 0 ? "summary_large_image" : "summary",
+      title: `Precision Moulds, Dies & Tooling Products | ${siteConfig.name}`,
+      description,
+      ...(ogImages.length > 0 ? { images: ogImages.map((i) => i.url) } : {}),
     },
   };
 }
