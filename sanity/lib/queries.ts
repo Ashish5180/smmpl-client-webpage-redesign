@@ -170,10 +170,11 @@ interface RawHomeQueryResult {
   }>;
   products?: Array<{
     _id: string;
-    title: string;
+    title?: string;
     slug?: { current?: string };
-    description: string;
-    image: SanityImageField;
+    description?: string;
+    image?: SanityImageField;
+    firstGalleryImage?: SanityImageField;
   }>;
   clients?: Array<{
     _id: string;
@@ -253,12 +254,18 @@ export const HOME_PAGE_QUERY = defineQuery(`{
       crop
     }
   },
-  "products": *[_type == "product" && defined(image.asset)] | order(coalesce(order, 999) asc, _createdAt asc) {
+  "products": *[_type == "product"] | order(coalesce(order, 999) asc, _createdAt asc) {
     _id,
     title,
     slug,
     description,
     image {
+      asset->{ _id, metadata { lqip } },
+      alt,
+      hotspot,
+      crop
+    },
+    "firstGalleryImage": gallery[defined(asset)][0] {
       asset->{ _id, metadata { lqip } },
       alt,
       hotspot,
@@ -340,7 +347,7 @@ function mapSanityLeaders(rawLeaders?: RawSiteSettings["leaders"]): LeadershipMe
     name: item.name,
     role: item.role,
     image: item.image?.asset?._id
-      ? urlFor(item.image).width(800).height(1000).fit("crop").auto("format").quality(85).url()
+      ? urlFor(item.image).width(1000).auto("format").quality(88).url()
       : "",
     alt: item.image?.alt || [item.name, item.role].join(", "),
     blurDataURL: item.image?.asset?.metadata?.lqip,
@@ -432,27 +439,58 @@ export async function getHomePageData(): Promise<HomePageData> {
           }))
         : DEFAULT_INDUSTRIES;
 
-    const products: ProductCategory[] =
-      data.products && data.products.length > 0
-        ? data.products.map((doc, idx) => ({
-            _id: doc._id,
-            number: String(idx + 1).padStart(2, "0"),
-            title: doc.title,
-            slug: doc.slug?.current || `product-${idx + 1}`,
-            description: doc.description,
-            image: {
-              url: urlFor(doc.image)
-                .width(960)
-                .height(1200)
-                .fit("crop")
-                .auto("format")
-                .quality(85)
-                .url(),
-              alt: doc.image?.alt || doc.title,
-              blurDataURL: doc.image?.asset?.metadata?.lqip,
-            },
-          }))
-        : PRODUCT_CATEGORIES;
+    const canonicalIdsBySlug = new Map(
+      PRODUCT_CATEGORIES.map((item) => [item.slug, item._id])
+    );
+    const sanityProductsBySlug = new Map<
+      string,
+      NonNullable<RawHomeQueryResult["products"]>[number]
+    >();
+    for (const doc of data.products ?? []) {
+      const slug = doc.slug?.current;
+      if (!slug) continue;
+      if (
+        !sanityProductsBySlug.has(slug) ||
+        doc._id === canonicalIdsBySlug.get(slug)
+      ) {
+        sanityProductsBySlug.set(slug, doc);
+      }
+    }
+
+    // Merge published Sanity divisions into the 5 canonical categories so uploading 1 division never hides the other 4
+    const products: ProductCategory[] = PRODUCT_CATEGORIES.map(
+      (fallback, idx) => {
+        const doc = sanityProductsBySlug.get(fallback.slug);
+        if (!doc) return fallback;
+
+        const coverImage = doc.image?.asset?._id
+          ? doc.image
+          : doc.firstGalleryImage?.asset?._id
+            ? doc.firstGalleryImage
+            : null;
+
+        return {
+          _id: doc._id,
+          number: String(idx + 1).padStart(2, "0"),
+          title: doc.title?.trim() || fallback.title,
+          slug: fallback.slug,
+          description: doc.description?.trim() || fallback.description,
+          image: coverImage
+            ? {
+                url: urlFor(coverImage)
+                  .width(960)
+                  .height(1200)
+                  .fit("crop")
+                  .auto("format")
+                  .quality(85)
+                  .url(),
+                alt: coverImage.alt?.trim() || doc.title || fallback.image.alt,
+                blurDataURL: coverImage.asset?.metadata?.lqip,
+              }
+            : fallback.image,
+        };
+      }
+    );
 
     const validStats = (data.siteSettings?.stats ?? []).filter(
       (item) => typeof item?.value === "number" && Boolean(item?.label)

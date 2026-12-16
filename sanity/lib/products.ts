@@ -182,9 +182,15 @@ function mergeProductWithFallback(
       "",
     image: {
       url: coverUrl,
-      alt: doc.image?.alt || fallback?.image.alt || doc.title,
+      alt:
+        doc.image?.alt ||
+        photos[0]?.alt ||
+        fallback?.image.alt ||
+        doc.title,
       blurDataURL:
-        doc.image?.asset?.metadata?.lqip || NEUTRAL_BLUR_DATA_URL,
+        doc.image?.asset?.metadata?.lqip ||
+        photos[0]?.blurDataURL ||
+        NEUTRAL_BLUR_DATA_URL,
     },
     hasSanityCover: Boolean(doc.image?.asset?._id || photos.length > 0),
     gallery: photos,
@@ -209,10 +215,19 @@ export async function getAllProductsCatalog(): Promise<ProductCategoryDetail[]> 
         { next: { revalidate: 30, tags: ["product"] } }
       );
 
+    const canonicalIdsBySlug = new Map(
+      PRODUCT_CATEGORIES.map((p) => [p.slug, p._id])
+    );
     const sanityBySlug = new Map<string, RawSanityProduct>();
     for (const doc of docs ?? []) {
       const slug = doc.slug?.current;
-      if (slug) sanityBySlug.set(slug, doc);
+      if (!slug) continue;
+      if (
+        !sanityBySlug.has(slug) ||
+        doc._id === canonicalIdsBySlug.get(slug)
+      ) {
+        sanityBySlug.set(slug, doc);
+      }
     }
 
     // Start with the 5 canonical categories in navigation order
