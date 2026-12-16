@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
+import { PageVisual } from "@/components/ui/PageVisual";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SpecTable } from "@/components/ui/SpecTable";
 import { FadeIn, MaskedHeadline } from "@/components/about/AboutMotion";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { productCover } from "@/components/products/productCover";
 import { ProductCategoryBar } from "@/components/products/ProductCategoryBar";
 import { ProductGalleryShowcase } from "@/components/products/ProductGalleryShowcase";
 import { siteConfig } from "@/lib/site";
@@ -156,6 +158,8 @@ export default async function ProductDetailPage({
       : []),
   ];
 
+  const cover = productCover(product.image);
+
   return (
     <div className="bg-paper text-ink">
       <JsonLd data={structuredData} />
@@ -163,7 +167,7 @@ export default async function ProductDetailPage({
       {/* SECTION 1: QUIET EDITORIAL HERO */}
       <section
         aria-labelledby="product-detail-heading"
-        className="bg-[#f9f9fb] pt-28 sm:pt-32 md:pt-36 pb-14 border-b border-line"
+        className="page-lead lead-division border-b border-line"
       >
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8">
@@ -192,18 +196,13 @@ export default async function ProductDetailPage({
             </ol>
           </nav>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="lead-grid">
             <div className="max-w-3xl">
-              <div className="flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-[2px] bg-brand inline-block" />
-                <span className="font-mono text-xs text-neutral-600 tabular-nums">
-                  DIVISION {product.number}
-                </span>
-              </div>
+              <p className="section-caption">DIVISION {product.number}</p>
 
               <h1
                 id="product-detail-heading"
-                className="font-heading font-semibold text-ink text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] tracking-[-0.025em]"
+                className="page-title"
               >
                 <MaskedHeadline text={product.title} />
               </h1>
@@ -214,7 +213,7 @@ export default async function ProductDetailPage({
                 </p>
               </FadeIn>
             </div>
-
+            <PageVisual src={cover.url} alt={cover.alt} />
             {product.gallery.length > 0 && (
               <div className="shrink-0 font-mono text-xs text-muted tabular-nums">
                 {String(product.gallery.length).padStart(2, "0")}{" "}
@@ -241,10 +240,7 @@ export default async function ProductDetailPage({
         <Container>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 md:mb-12">
             <div>
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-[2px] bg-brand inline-block" />
-                <span className="eyebrow text-neutral-600">GALLERY</span>
-              </div>
+              <p className="section-caption">GALLERY</p>
               <h2
                 id="product-gallery-heading"
                 className="font-heading font-bold text-ink text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12] tracking-[-0.015em]"
@@ -276,12 +272,7 @@ export default async function ProductDetailPage({
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               <div className="lg:col-span-5">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <span className="w-5 h-[2px] bg-brand inline-block" />
-                  <span className="eyebrow text-neutral-600">
-                    CAPABILITIES
-                  </span>
-                </div>
+                <p className="section-caption">CAPABILITIES</p>
                 <h2
                   id="product-specs-heading"
                   className="font-heading font-bold text-ink text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12] tracking-[-0.015em] text-balance"
@@ -371,7 +362,7 @@ export default async function ProductDetailPage({
       {/* SECTION 5: FLAT RED CTA BAND */}
       <section
         aria-labelledby="product-cta-heading"
-        className="bg-brand-dark text-paper py-20"
+        className="cta-band bg-brand-dark text-paper py-20"
       >
         <Container>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">

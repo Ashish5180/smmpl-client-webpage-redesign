@@ -67,7 +67,7 @@ export default async function ContactPage() {
   ];
 
   return (
-    <div className="pt-20 sm:pt-24">
+    <div className="contact-page">
       <JsonLd data={contactStructuredData} />
       <QuoteBuilder asHeadingOne />
     </div>

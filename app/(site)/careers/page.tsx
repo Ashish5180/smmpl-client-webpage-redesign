@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
+import { PageVisual } from "@/components/ui/PageVisual";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FadeIn, MaskedHeadline } from "@/components/about/AboutMotion";
@@ -80,7 +81,7 @@ export default function CareersPage() {
       {/* SECTION 1: QUIET EDITORIAL HERO */}
       <section
         aria-labelledby="careers-hero-heading"
-        className="bg-[#f9f9fb] pt-28 sm:pt-32 md:pt-36 pb-14 border-b border-line"
+        className="page-lead lead-careers border-b border-line"
       >
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8">
@@ -100,21 +101,26 @@ export default function CareersPage() {
             </ol>
           </nav>
 
-          <h1
-            id="careers-hero-heading"
-            className="font-heading font-semibold text-ink text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] tracking-[-0.025em] max-w-4xl"
-          >
-            <MaskedHeadline
-              text={hero.heading}
-              highlightPhrase={hero.highlightPhrase}
-            />
-          </h1>
+          <div className="lead-grid">
+            <div>
+              <h1
+                id="careers-hero-heading"
+                className="page-title"
+              >
+                <MaskedHeadline
+                  text={hero.heading}
+                  highlightPhrase={hero.highlightPhrase}
+                />
+              </h1>
 
-          <FadeIn immediate delay={0.12}>
-            <p className="mt-5 text-neutral-600 text-base sm:text-lg leading-relaxed font-body max-w-[58ch]">
-              {hero.subtext}
-            </p>
-          </FadeIn>
+              <FadeIn immediate delay={0.12}>
+                <p className="mt-5 text-neutral-600 text-base sm:text-lg leading-relaxed font-body max-w-[58ch]">
+                  {hero.subtext}
+                </p>
+              </FadeIn>
+            </div>
+            <PageVisual src="/visuals/person.webp" />
+          </div>
 
           <dl className="mt-12 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line border-t border-line">
             {hero.facts.map((fact, idx) => (
@@ -150,7 +156,7 @@ export default function CareersPage() {
       {/* SECTION 3: DIRECT PLANT WALK-IN / HR CONTACT STRIP (WCAG AA #B02418) */}
       <section
         aria-labelledby="careers-contact-heading"
-        className="bg-brand-dark text-paper py-16 md:py-20"
+        className="cta-band bg-brand-dark text-paper py-16 md:py-20"
       >
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

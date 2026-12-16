@@ -4,26 +4,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { ChevronDown, ChevronRight, Phone } from "lucide-react";
-import { type NavItem, type NavChildItem } from "@/lib/site";
+import { ChevronDown, Phone } from "lucide-react";
+import { type NavItem } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { getNavIcon } from "./NavIcons";
+import { DropdownPanel } from "./DropdownPanel";
 
 interface MobileNavProps {
   navItems: NavItem[];
   isOpen: boolean;
   onClose: () => void;
   phone: string;
+  trigger: React.RefObject<HTMLButtonElement | null>;
 }
 
-export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) {
+export function MobileNav({ navItems, isOpen, onClose, phone, trigger }: MobileNavProps) {
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
   const prevPathnameRef = React.useRef(pathname);
-  const [expandedAccordions, setExpandedAccordions] = useState<Record<string, boolean>>({
-    "About Us": false,
-    Products: false,
-  });
+  const [expandedAccordions, setExpandedAccordions] = useState<Record<string, boolean>>({});
 
   // Automatically close mobile menu ONLY when route actually changes
   useEffect(() => {
@@ -36,9 +34,12 @@ export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) 
   // Lock body scroll while open
   useEffect(() => {
     if (isOpen) {
-      const originalStyle = window.getComputedStyle(document.body).overflow;
+      const originalStyle = document.body.style.overflow;
+      const content = document.querySelectorAll<HTMLElement>(".site > main:not([inert]), .site > footer:not([inert])");
+      content.forEach((element) => { element.inert = true; });
       document.body.style.overflow = "hidden";
       return () => {
+        content.forEach((element) => { element.inert = false; });
         document.body.style.overflow = originalStyle;
       };
     }
@@ -49,11 +50,12 @@ export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
         onClose();
+        trigger.current?.focus();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, trigger]);
 
   const toggleAccordion = (label: string) => {
     setExpandedAccordions((prev) => ({
@@ -77,16 +79,18 @@ export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) 
             aria-hidden="true"
           />
 
-          {/* Sheet below the floating pill */}
-          <motion.div
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -8, scale: 0.98 }}
+          {/* Sheet below the masthead */}
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -8, scale: shouldReduceMotion ? 1 : 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8, scale: 0.98 }}
+            exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8, scale: shouldReduceMotion ? 1 : 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 w-[min(1200px,calc(100%-2rem))] z-[45] lg:hidden max-h-[calc(100vh-6rem)] overflow-y-auto skeuo-pill-bar rounded-3xl p-5 shadow-2xl space-y-4"
+            className="mobile-menu fixed z-[45] lg:hidden overflow-y-auto bg-paper space-y-4"
           >
             <div className="space-y-1">
-              {navItems.map((item) => {
+              {navItems.map((item, index) => {
                 const hasChildren = item.children && item.children.length > 0;
                 const isActiveRoute =
                   pathname === item.href ||
@@ -100,7 +104,8 @@ export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) 
                         type="button"
                         onClick={() => toggleAccordion(item.label)}
                         aria-expanded={isExpanded}
-                        className="w-full flex items-center justify-between py-3 px-2 rounded-xl text-sm font-semibold text-ink hover:text-brand transition-colors text-left"
+                        aria-controls={"mobile-links-" + index}
+                        className="w-full flex items-center justify-between py-3 px-2 rounded-lg text-lg font-semibold text-ink hover:text-brand transition-colors text-left"
                       >
                         <span className="font-heading">{item.label}</span>
                         <ChevronDown
@@ -112,6 +117,7 @@ export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) 
                       </button>
 
                       <motion.div
+                        id={"mobile-links-" + index}
                         initial={false}
                         animate={{
                           height: isExpanded ? "auto" : 0,
@@ -122,33 +128,10 @@ export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) 
                             ? { duration: 0 }
                             : { duration: 0.2, ease: "easeInOut" }
                         }
-                        className="overflow-hidden pl-2 space-y-1"
+                        inert={!isExpanded}
+                        className="overflow-hidden"
                       >
-                        {item.children?.map((child: NavChildItem) => {
-                          const Icon = getNavIcon(child.icon);
-                          const isChildActive = pathname === child.href;
-                          return (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              onClick={onClose}
-                              className={cn(
-                                "group flex items-center justify-between p-2 rounded-xl hover:bg-black/[0.04] transition-colors",
-                                isChildActive && "bg-black/[0.04]"
-                              )}
-                            >
-                              <div className="flex items-center gap-3">
-                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-b from-white to-[#f5f5f7] border border-black/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_4px_-1px_rgba(0,0,0,0.06)] text-ink">
-                                  <Icon className="h-4 w-4 text-ink" />
-                                </div>
-                                <span className="font-heading text-xs font-semibold text-ink group-hover:text-brand transition-colors">
-                                  {child.label}
-                                </span>
-                              </div>
-                              <ChevronRight className="h-3.5 w-3.5 text-muted group-hover:translate-x-0.5 transition-transform" />
-                            </Link>
-                          );
-                        })}
+                        <DropdownPanel item={item} onClose={onClose} />
                       </motion.div>
                     </div>
                   );
@@ -158,9 +141,10 @@ export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) 
                   <Link
                     key={item.label}
                     href={item.href}
+                    aria-current={isActiveRoute ? "page" : undefined}
                     onClick={onClose}
                     className={cn(
-                      "block py-3 px-2 rounded-xl font-heading text-sm font-semibold text-ink hover:text-brand transition-colors border-b border-black/[0.04] last:border-b-0",
+                      "block py-3 px-2 font-heading text-lg font-semibold text-ink hover:text-brand transition-colors border-b border-black/[0.04] last:border-b-0",
                       isActiveRoute && "text-brand"
                     )}
                   >
@@ -175,7 +159,7 @@ export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) 
               <Link
                 href="/contact"
                 onClick={onClose}
-                className="skeuo-cta text-paper font-semibold rounded-full w-full py-3 flex items-center justify-center text-sm shadow-md transition-all active:scale-[0.99]"
+                className="action w-full"
               >
                 Get a Quote
               </Link>
@@ -183,14 +167,14 @@ export function MobileNav({ navItems, isOpen, onClose, phone }: MobileNavProps) 
               {phone && (
                 <a
                   href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                  className="flex items-center justify-center gap-2 py-2 text-xs font-semibold text-ink/80 hover:text-ink transition-colors"
+                  className="flex items-center justify-center gap-2 py-2 text-sm font-semibold text-ink/80 hover:text-ink transition-colors"
                 >
                   <Phone className="w-4 h-4 text-brand" />
                   <span>{phone}</span>
                 </a>
               )}
             </div>
-          </motion.div>
+          </motion.nav>
         </>
       )}
     </AnimatePresence>

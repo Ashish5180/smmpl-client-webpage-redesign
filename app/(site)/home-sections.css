@@ -1,0 +1,481 @@
+/* Follow the opening inspection line through the workshop and catalogue. */
+.home-page :is(.company-story, .industries, .product-section, .home-quote, .journal) {
+  padding-block: var(--room);
+}
+.home-page .section-caption {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  text-transform: none;
+  font-size: .86rem;
+  font-weight: 540;
+  letter-spacing: .01em;
+}
+.home-page .section-caption::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: var(--color-brand);
+  transform-origin: left;
+}
+.home-page .leadership-title .action-link:focus-visible { outline-color: var(--color-paper); }
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 7rem);
+}
+.story-copy .section-caption { order: 1; }
+.site .story-copy #about-smmipl-heading {
+  font-size: clamp(2rem, 3.55vw, 3.9rem);
+  text-wrap: pretty;
+}
+.story-copy h2 span { color: var(--color-brand); }
+.tooling-list { margin-block: 1.6rem; padding-block: 1.35rem; border-block: 1px solid var(--color-line); }
+.tooling-list > div span { font-size: .82rem; }
+.tooling-list li { line-height: 1.45; }
+.tooling-list svg { stroke-width: 1.65; }
+.story-visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 36rem;
+}
+.story-machine, .story-detail { overflow: hidden; position: absolute; border-radius: .55rem; }
+.story-machine { inset: 0 0 7% 6%; }
+.story-detail {
+  left: -3%;
+  bottom: 0;
+  width: 57%;
+  aspect-ratio: 1.45;
+  border: .65rem solid var(--color-paper);
+}
+.story-detail::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--color-brand);
+  transform-origin: left;
+}
+.story-machine img { object-position: 60% center; }
+
+/* A single panoramic photograph runs behind the slide title and controls. */
+.home-page .hero-carousel {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  touch-action: pan-y;
+}
+.slide-photo, .slide-photo::after { position: absolute; inset: 0; }
+.slide-photo { z-index: -1; }
+.slide-photo::after {
+  content: "";
+  background: linear-gradient(90deg, rgb(0 0 0 / .68), transparent 85%),
+              linear-gradient(0deg, rgb(0 0 0 / .73), transparent 72%);
+}
+.slide-panel {
+  padding-inline: max(var(--gutter), (100% - var(--measure)) / 2);
+  padding-block: var(--room) clamp(2.75rem, 4.6vw, 5.75rem);
+  min-height: clamp(27rem, 42vw, 46rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space);
+}
+.slide-name {
+  margin-top: 1rem;
+  font: 655 clamp(3rem, 6.35vw, 6rem)/1.01 var(--font-heading);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  max-width: 14ch;
+}
+.slide-panel > div:first-child { min-width: 0; }
+.slide-panel .slide-controls { flex: 0 0 28%; justify-content: flex-end; }
+.slide-controls > button { background-color: rgb(0 0 0 / .38); }
+.slide-controls [aria-label="Pause slide rotation"],
+.slide-controls [aria-label="Play slide rotation"] { margin-right: auto; }
+
+/* Product photography and specifications sit on separate planes. */
+.industry-heading, .client-intro {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  column-gap: 5%;
+}
+.industry-heading { margin-bottom: clamp(2rem, 4.2vw, 5rem); }
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem),1fr));
+  gap: 3rem var(--space);
+}
+.industry-link { display: block; height: 100%; color: var(--color-ink); }
+.industry-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.13;
+  border-radius: .45rem;
+  background: var(--color-surface);
+}
+.industry-frame > * { transition: transform .55s var(--ease-out-expo); }
+.industry-crop { position: absolute; inset: 0; }
+.industry-crop img {
+  position: absolute;
+  width: 303%;
+  max-width: none;
+  height: auto;
+  left: -.5%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.industry-crop[data-panel="washer"] img { left: -101.5%; }
+.industry-crop[data-panel="medical"] img { left: -202.5%; }
+.industry-meta {
+  margin: 1.35rem 0 1.2rem;
+  padding-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  position: relative;
+  border-bottom: 1px solid var(--color-line);
+}
+.industry-meta .font-mono { font-size: .85rem; color: var(--color-brand-action); }
+.industry-meta::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--color-brand);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .45s var(--ease-out-expo);
+}
+.industry h3 {
+  font-size: clamp(1.65rem, 2.3vw, 2.7rem);
+  font-weight: 660;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+}
+.industry h3 svg { flex: none; transition: transform .35s var(--ease-out-expo), color .25s; }
+.industry-specs { margin-block: .75rem .6rem; font-size: .94rem; font-weight: 570; }
+.industry-description { color: var(--color-muted); font-size: 1rem; line-height: 1.6; }
+.industry-link:is(:hover,:focus-visible) .industry-frame > * { transform: scale(1.07); }
+.industry-link:is(:hover,:focus-visible) .industry-meta::after { transform: scaleX(1); }
+.industry-link:is(:hover,:focus-visible) h3 svg {
+  transform: translate(2px,-3px);
+  color: var(--color-brand);
+}
+
+/* The numbered product index drives the adjacent sample. */
+.product-intro { margin-bottom: clamp(2.25rem, 4vw, 4.5rem); }
+.product-row a { padding-block: clamp(1.7rem, 2.45vw, 3rem); }
+.product-row a > div { transition: transform .45s var(--ease-out-expo); }
+.product-row a[aria-current="true"] > div { transform: translateX(.55rem); }
+.product-preview { top: calc(var(--header-h-scrolled) + 2rem); }
+.product-plate {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-paper);
+  border-radius: .5rem;
+}
+.product-preview .product-plate { aspect-ratio: 1.3; }
+.product-number {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  padding: .32rem .7rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: .83rem;
+  border-radius: .25rem;
+}
+.product-plate img.object-contain { padding: 5%; }
+.product-preview a { min-height: 2.75rem; margin-top: .6rem; }
+.product-preview a:hover svg { color: var(--color-brand); }
+.product-accordion button { padding-block: 1.4rem; }
+
+/* The factory stays visible behind the live production figures. */
+.client-scene {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: var(--room);
+}
+.client-scene > img { z-index: -2; filter: grayscale(1); }
+.client-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, rgb(16 16 17 / .93), rgb(16 16 17 / .68));
+}
+.client-intro .section-caption { grid-column: 1; color: rgb(255 255 255 / .83); }
+.client-intro h2 { grid-row: 1; grid-column: 1; }
+.client-intro p:last-child {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-size: clamp(1.1rem, 1.55vw, 1.65rem);
+  line-height: 1.45;
+  max-width: 33ch;
+}
+.client-stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1rem;
+  position: relative;
+  padding-top: clamp(2rem, 4.5vw, 5rem);
+  margin-top: clamp(3rem, 7.5vw, 8rem);
+  border-top: 1px solid rgb(255 255 255 / .36);
+}
+.client-stat { position: relative; }
+.client-stat::before {
+  position: absolute;
+  top: calc(0px - clamp(2rem, 4.5vw, 5rem) - 2px);
+  left: 0;
+  width: 3rem;
+  height: 3px;
+  content: "";
+  background-color: var(--color-brand);
+  transform-origin: left;
+}
+.client-stat .font-heading {
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 630;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.stat-label { margin-top: .65rem; font-size: clamp(1rem, 1.4vw, 1.4rem); }
+.client-reel {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 44px;
+  gap: 1.15rem 2rem;
+  align-items: center;
+  padding-block: clamp(2.4rem, 4.5vw, 5rem);
+}
+.client-name {
+  display: flex;
+  align-items: center;
+  font-size: clamp(1.25rem, 2vw, 2.15rem);
+  font-weight: 625;
+  color: var(--color-muted);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  padding-inline: 1rem;
+}
+.client-reel .marquee-row { grid-column: 1; }
+.client-reel .marquee-row > div > div { gap: 2.6rem; padding-right: 2.6rem; }
+.client-reel[data-paused="true"] :is(.marquee-track-left,.marquee-track-right) { animation-play-state: paused; }
+.reel-toggle {
+  grid-area: 1 / 2 / span 2;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  transition: background-color .25s, color .25s;
+}
+.reel-toggle:hover { color: var(--color-paper); background: var(--color-ink); }
+
+/* Only the home page has a dark job card. The form remains the same on Contact. */
+.home-quote .lg\:sticky { top: calc(var(--header-h-scrolled) + 2rem); }
+.home-quote :is(.lg\:sticky, #mobile-job-card-panel) > div {
+  border: none;
+  border-radius: .55rem;
+  background: var(--color-ink);
+  padding: clamp(1.5rem, 3vw, 3.25rem);
+  color: var(--color-paper);
+}
+.home-quote :is(.lg\:sticky, #mobile-job-card-panel) > div::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--color-brand);
+  transform-origin: left;
+}
+.home-quote :is(.lg\:sticky, #mobile-job-card-panel) :is(.text-ink,.tabular-nums) { color: var(--color-paper); }
+.home-quote :is(.lg\:sticky, #mobile-job-card-panel) .text-muted { color: rgb(255 255 255 / .76); }
+.home-quote :is(.lg\:sticky, #mobile-job-card-panel) :is(dl > div, .border-b, .border-t) { border-color: rgb(255 255 255 / .19); }
+.home-quote :is(.lg\:sticky, #mobile-job-card-panel) dl > div { padding-block: 1.12rem; font-size: .875rem; }
+.home-quote :is(.lg\:sticky, #mobile-job-card-panel) dl { margin-block: 1rem; }
+.home-quote :is(.lg\:sticky, #mobile-job-card-panel) .bg-gray-200 { background-color: rgb(255 255 255 / .25); }
+.home-quote [role="radio"] { border-radius: .45rem; }
+.home-quote [role="radio"]:hover { border-color: var(--color-brand-action); }
+.home-quote [role="radio"][aria-checked="true"] { color: var(--color-brand-action); }
+.home-quote [role="radio"] svg { flex-shrink: 0; }
+
+/* Treat the journal as one editorial spread until there are published posts. */
+.journal { border-top: 1px solid var(--color-line); }
+.journal-empty {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.7rem 6%;
+  align-items: end;
+}
+.journal-empty .journal-intro > div { align-items: flex-start; flex-direction: column; gap: 1.6rem; margin: 0; }
+.journal-empty .journal-intro a { align-self: flex-start; }
+.journal-note { grid-column: 1; max-width: 45ch; align-self: start; line-height: 1.55; }
+.journal-visual { grid-column: 2; grid-row: 1 / 3; aspect-ratio: 1.58; border-radius: .55rem; overflow: hidden; position: relative; }
+.site:has(.home-page) .footer-cta { position: relative; }
+.site:has(.home-page) .footer-cta::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  transform-origin: left;
+  background-color: var(--color-brand);
+}
+@media (max-width: 1023px) {
+  .story-layout { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .story-visual { min-height: 0; aspect-ratio: 1.55; }
+  .story-detail { left: 0; width: 42%; border-width: .45rem; }
+  .story-machine { inset: 0 0 9% 4%; }
+  .slide-panel { min-height: clamp(25rem, 50vw, 34rem); }
+  .industry-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .industry-link {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    column-gap: 5%;
+    align-content: center;
+  }
+  .industry-frame { grid-area: 1 / 1 / 5 / 2; aspect-ratio: auto; }
+  .industry-crop { min-width: 100%; min-height: 100%; }
+  .industry-crop img { min-height: 100%; }
+  .industry-meta { margin-top: .75rem; }
+  .industry-description { margin-bottom: .75rem; }
+  .journal-empty { column-gap: 2rem; }
+  .journal-visual { aspect-ratio: auto; align-self: stretch; min-height: 20rem; }
+}
+@media (max-width: 699px) {
+  .story-visual { aspect-ratio: 1.05; }
+  .story-detail { width: 55%; border-width: .35rem; }
+  .story-copy .action { min-height: 3rem; }
+  .home-quote #mobile-job-card-panel > div { padding: 1.1rem; }
+  .home-quote #mobile-job-card-panel dl > div { padding-block: .8rem; font-size: .8rem; }
+  .slide-panel {
+    min-height: clamp(26rem, 113vw, 33rem);
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+  .slide-panel .slide-controls { flex-basis: auto; }
+  .slide-name { font-size: clamp(2.65rem, 11vw, 4rem); }
+  .industry-heading { display: block; margin-bottom: 2rem; }
+  .industry-heading > p { margin-top: 1rem; }
+  .industry-heading .section-caption { margin-top: .8rem; }
+  .industry-link { display: block; }
+  .industry-frame { aspect-ratio: 1.45; }
+  .industry-meta { margin: 1rem 0; padding-bottom: .75rem; }
+  .industry-description { margin-bottom: 0; }
+  .industry-grid { gap: 2.75rem; }
+  .client-intro { display: flex; flex-direction: column; gap: .9rem; align-items: flex-start; }
+  .client-intro .section-caption { margin: 0; }
+  .client-stats { gap: .5rem; }
+  .client-stat .font-heading { font-size: clamp(2.25rem, 9.5vw, 3.65rem); }
+  .client-stat::before { width: 1.6rem; }
+  .stat-label { font-size: .9rem; }
+  .client-reel { column-gap: .5rem; row-gap: .3rem; }
+  .client-reel .marquee-row > div > div { gap: .75rem; padding-right: .75rem; }
+  .journal-empty { display: flex; flex-direction: column; align-items: stretch; }
+  .journal-visual { min-height: 0; aspect-ratio: 1.6; }
+}
+
+/* The normal flow and content stay visible without scroll timeline support. */
+@keyframes unveil-sector {
+  from { transform: translateX(-3px); }
+  to { transform: translateX(102%); }
+}
+@keyframes rule-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes portrait-in {
+  from { transform: translateY(3%) scale(1.045); opacity: .55; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes frame-in {
+  from { transform: translateY(8%) scale(.965); opacity: .35; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes track-workshop {
+  from { transform: translateY(-5%) scale(1.13); }
+  to { transform: translateY(5%) scale(1.13); }
+}
+@keyframes track-detail {
+  from { transform: translateY(9%); }
+  to { transform: translateY(-9%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-page [data-reveal="entered"] .section-caption::before,
+  .home-page .leader[data-reveal="entered"] .leader-portrait::after,
+  .home-page .story-visual[data-reveal="entered"] .story-detail::after {
+    animation: rule-in .58s var(--ease-out-expo) .15s backwards;
+  }
+  .home-page .leader[data-reveal="entered"] .leader-portrait > *,
+  .home-page .industry[data-reveal="entered"] .industry-frame img.object-cover {
+    animation: portrait-in .6s var(--ease-out-expo) backwards;
+  }
+  .home-page .industry[data-reveal="entered"] { animation-name: frame-in; }
+  .home-page .industry[data-reveal="entered"] .industry-frame::after {
+    position: absolute;
+    content: "";
+    inset: 0;
+    background: var(--color-paper);
+    box-shadow: inset 3px 0 var(--color-brand);
+    animation: unveil-sector .56s cubic-bezier(.65,0,.22,1) both;
+  }
+  .home-page .industry:nth-child(2) .industry-frame::after { animation-delay: .07s; }
+  .home-page .industry:nth-child(3) .industry-frame::after { animation-delay: .14s; }
+  .home-page .industry:focus-within .industry-frame::after { display: none; }
+  .home-page .product-plate[data-reveal="entered"],
+  .home-page .story-visual[data-reveal="entered"] .story-machine,
+  .home-page .journal-visual[data-reveal="entered"] { animation: frame-in .6s var(--ease-out-expo) backwards; }
+  .home-page .leader[data-reveal="entered"] figcaption { animation: enter-section .55s var(--ease-out-expo) .14s backwards; }
+  .client-intro[data-reveal="entered"] + .client-stats .client-stat::before {
+    animation: rule-in .6s var(--ease-out-expo) backwards;
+  }
+  @supports (animation-timeline: view()) {
+    .home-page :is(.story-machine, .slide-photo, .journal-visual) img, .client-scene > img {
+      animation: track-workshop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .home-page .story-detail {
+      animation: track-detail linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .home-quote .lg\:sticky > div, .home-page .slide-panel > div {
+      animation: frame-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    .home-quote :is(.lg\:sticky, #mobile-job-card-panel) > div::before, .site:has(.home-page) .footer-cta::after {
+      animation: rule-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-reel { display: block; }
+  .client-reel .marquee-row > div > div { padding-right: 0; gap: 1rem; }
+  .client-reel .reel-toggle { display: none; }
+  .industry-link:is(:hover,:focus-visible) .industry-frame > *, .industry-link:is(:hover,:focus-visible) h3 svg, .product-row a[aria-current="true"] > div {
+    transform: none;
+  }
+}

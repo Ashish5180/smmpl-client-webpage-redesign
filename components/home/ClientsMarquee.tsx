@@ -1,4 +1,8 @@
-import React from "react";
+"use client";
+
+import { useState } from "react";
+
+import { Pause, Play } from "lucide-react";
 import Image from "next/image";
 import type { ClientItem } from "@/lib/clients";
 
@@ -26,7 +30,7 @@ function ClientLogoBadge({ client }: { client: ClientItem }) {
           className="h-10 w-auto object-contain"
         />
       ) : (
-        <span className="inline-flex items-center justify-center h-10 px-6 rounded-full border border-line bg-paper text-sm font-medium text-neutral-700 whitespace-nowrap select-none">
+        <span className="client-name font-heading">
           {client.name}
         </span>
       )}
@@ -77,8 +81,19 @@ function MarqueeRow({
 }
 
 export function ClientsMarquee({ rowOne, rowTwo }: ClientsMarqueeProps) {
+  const [paused, setPaused] = useState(false);
+  if (!rowOne.length && !rowTwo.length) return null;
+
   return (
-    <div className="mt-14 md:mt-16 space-y-4">
+    <div className="client-reel" data-paused={paused}>
+      <button
+        type="button"
+        className="reel-toggle motion-reduce:hidden"
+        onClick={() => setPaused((value) => !value)}
+        aria-label={paused ? "Play client logos" : "Pause client logos"}
+      >
+        {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+      </button>
       {rowOne.length > 0 && (
         <MarqueeRow
           items={rowOne}

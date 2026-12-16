@@ -1,4 +1,4 @@
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -17,18 +17,13 @@ export function BlogSection({ posts = [] }: BlogSectionProps) {
     <section
       id="latest-blogs"
       aria-labelledby="latest-blogs-heading"
-      className="py-16 md:py-24 bg-paper text-ink border-t border-line"
+      className="journal bg-paper text-ink"
     >
-      <Container>
-        <Reveal>
+      <Container className={recentPosts.length ? undefined : "journal-empty"}>
+        <Reveal className="journal-intro">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
             <div>
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-[2px] bg-brand inline-block" />
-                <span className="text-xs font-semibold tracking-wider uppercase text-neutral-600 font-body">
-                  {BLOG_SECTION_HEADER.eyebrow}
-                </span>
-              </div>
+              <p className="section-caption">{BLOG_SECTION_HEADER.eyebrow}</p>
 
               <h2
                 id="latest-blogs-heading"
@@ -40,7 +35,7 @@ export function BlogSection({ posts = [] }: BlogSectionProps) {
 
             <Link
               href={BLOG_SECTION_HEADER.ctaHref}
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-brand-action transition-colors self-start md:self-end min-h-[44px] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand rounded-sm"
+              className="action self-start md:self-end shrink-0"
             >
               <span>{BLOG_SECTION_HEADER.ctaLabel}</span>
               <ArrowRight
@@ -54,9 +49,20 @@ export function BlogSection({ posts = [] }: BlogSectionProps) {
         {recentPosts.length > 0 ? (
           <BlogPanels posts={recentPosts} />
         ) : (
-          <p className="py-12 text-neutral-600 text-base font-body border-t border-line">
-            Articles published in Sanity Studio will appear here automatically.
-          </p>
+          <>
+            <p className="journal-note text-muted">
+              Articles published in Sanity Studio will appear here automatically.
+            </p>
+            <Reveal className="journal-visual">
+              <Image
+                src="/visuals/toolroom.webp"
+                alt=""
+                fill
+                sizes="(min-width: 768px) 42vw, 100vw"
+                className="object-cover"
+              />
+            </Reveal>
+          </>
         )}
       </Container>
     </section>

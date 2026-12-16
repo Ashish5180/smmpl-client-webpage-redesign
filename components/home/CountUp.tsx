@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useMotionPreference } from "@/components/ui/useMotionPreference";
 
 interface CountUpProps {
   value: number;
@@ -21,7 +21,7 @@ export function CountUp({
   inView = true,
 }: CountUpProps) {
   const [displayValue, setDisplayValue] = useState<number>(0);
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useMotionPreference();
 
   useEffect(() => {
     if (!inView || prefersReduced) return;
@@ -60,7 +60,7 @@ export function CountUp({
   const formatted =
     decimals > 0
       ? currentValue.toFixed(decimals)
-      : Math.round(currentValue).toLocaleString();
+      : Math.round(currentValue).toLocaleString("en-IN");
 
   return (
     <span>

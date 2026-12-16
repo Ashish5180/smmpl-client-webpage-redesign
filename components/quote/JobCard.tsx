@@ -53,7 +53,7 @@ function TypedMonoValue({
   }, [value, prefersReduced]);
 
   if (!value) {
-    return <span className="text-gray-400">{emptyLabel}</span>;
+    return <span className="text-muted">{emptyLabel}</span>;
   }
 
   const isTyping = !prefersReduced && typedLen < value.length;
@@ -126,12 +126,7 @@ function JobCardBody({
 
   return (
     <div
-      className="relative rounded-3xl border border-gray-200 bg-paper p-6 sm:p-7 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.06)] overflow-hidden"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px)",
-        backgroundSize: "24px 24px",
-      }}
+      className="relative rounded-lg border border-line border-t-4 border-t-ink bg-surface p-6 sm:p-7 overflow-hidden"
     >
       {/* Flat Red SUBMITTED Stamp */}
       {submitted && (
@@ -151,7 +146,7 @@ function JobCardBody({
 
       {/* Header Row */}
       <div className="flex items-center justify-between gap-3 pb-4 border-b border-gray-200">
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+        <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted">
           {QUOTE_JOB_CARD_CONFIG.headerLabel}
         </span>
         <span className="font-mono text-xs font-semibold text-ink tabular-nums">

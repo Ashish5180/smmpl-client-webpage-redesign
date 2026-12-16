@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion, useScroll } from "motion/react";
+import { motion, useScroll } from "motion/react";
+import { useMotionPreference } from "@/components/ui/useMotionPreference";
 
 export function ReadingProgressBar() {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useMotionPreference();
   const { scrollYProgress } = useScroll();
 
   if (prefersReduced) {

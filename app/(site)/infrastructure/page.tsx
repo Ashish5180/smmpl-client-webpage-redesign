@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
+import { PageVisual } from "@/components/ui/PageVisual";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FadeIn, MaskedHeadline } from "@/components/about/AboutMotion";
@@ -95,8 +96,9 @@ export default async function InfrastructurePage() {
       {/* SECTION 1: QUIET ARCHITECTURAL HERO */}
       <section
         aria-labelledby="infra-hero-heading"
-        className="bg-[#f9f9fb] pt-28 sm:pt-32 md:pt-36 pb-14 border-b border-line"
+        className="page-lead lead-infrastructure border-b border-line"
       >
+        <PageVisual src="/visuals/machining.webp" wide />
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex items-center gap-2 text-xs text-muted font-body">
@@ -117,7 +119,7 @@ export default async function InfrastructurePage() {
 
           <h1
             id="infra-hero-heading"
-            className="font-heading font-semibold text-ink text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] tracking-[-0.025em] max-w-4xl"
+            className="page-title"
           >
             <MaskedHeadline
               text={hero.heading}
@@ -160,12 +162,7 @@ export default async function InfrastructurePage() {
         <Container>
           <FadeIn>
             <div className="max-w-2xl mb-10 md:mb-12">
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-[2px] bg-brand inline-block" />
-                <span className="eyebrow text-neutral-600">
-                  {machinesHeader.eyebrow}
-                </span>
-              </div>
+              <p className="section-caption">{machinesHeader.eyebrow}</p>
               <h2
                 id="infra-machines-heading"
                 className="font-heading font-bold text-ink text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.12] tracking-[-0.015em] text-balance"
@@ -196,12 +193,7 @@ export default async function InfrastructurePage() {
         <Container>
           <FadeIn>
             <div className="max-w-2xl mb-10 md:mb-12">
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-[2px] bg-brand inline-block" />
-                <span className="eyebrow text-neutral-600">
-                  {facilitiesHeader.eyebrow}
-                </span>
-              </div>
+              <p className="section-caption">{facilitiesHeader.eyebrow}</p>
               <h2
                 id="infra-facilities-heading"
                 className="font-heading font-bold text-ink text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.12] tracking-[-0.015em] text-balance"
@@ -229,12 +221,7 @@ export default async function InfrastructurePage() {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-[2px] bg-brand inline-block" />
-                <span className="eyebrow text-neutral-600">
-                  {strengthsHeader.eyebrow}
-                </span>
-              </div>
+              <p className="section-caption">{strengthsHeader.eyebrow}</p>
               <h2
                 id="infra-strengths-heading"
                 className="font-heading font-bold text-ink text-[clamp(1.85rem,3.4vw,2.75rem)] leading-[1.12] tracking-[-0.015em] text-balance"
@@ -282,7 +269,7 @@ export default async function InfrastructurePage() {
       {/* SECTION 5: FLAT RED CTA BAND (WCAG AA #B02418) */}
       <section
         aria-labelledby="infra-cta-heading"
-        className="bg-brand-dark text-paper py-20"
+        className="cta-band bg-brand-dark text-paper py-20"
       >
         <Container>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">

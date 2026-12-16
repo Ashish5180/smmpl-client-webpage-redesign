@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import type { SiteLayoutData } from "@/sanity/lib/queries";
 import { Container } from "@/components/ui/Container";
@@ -23,60 +23,28 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <footer className="relative bg-ink text-paper overflow-hidden pt-16 md:pt-20 pb-12 border-t border-white/[0.08]">
-      {/* Subtle Blueprint Grid Pattern Background (low contrast SVG, non-intrusive) */}
-      <div
-        className="absolute inset-0 pointer-events-none overflow-hidden select-none opacity-[0.025]"
-        aria-hidden="true"
-      >
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern
-              id="footer-blueprint-grid"
-              width="44"
-              height="44"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M 44 0 L 0 0 0 44"
-                fill="none"
-                stroke="#ffffff"
-                strokeWidth="0.75"
-              />
-              <circle cx="0" cy="0" r="1.5" fill="#ffffff" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#footer-blueprint-grid)" />
-        </svg>
-      </div>
-
-      {/* Subtle Low-Opacity Radial Glow at Top Right */}
-      <div
-        className="absolute top-0 right-0 w-[550px] h-[400px] pointer-events-none select-none opacity-30 bg-[radial-gradient(ellipse_at_top_right,_var(--color-brand)_0%,_transparent_70%)] blur-3xl -z-10"
-        aria-hidden="true"
-      />
-
       <Container className="relative z-10">
         <FooterAnimationWrapper>
           {/* 1. Top CTA Strip */}
           <FooterAnimationItem>
-            <div className="relative overflow-hidden rounded-3xl p-8 md:p-10 mb-16 bg-gradient-to-b from-[#18181c] to-[#111113] border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_8px_32px_-8px_rgba(0,0,0,0.6)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="footer-cta pb-12 mb-12 border-b border-white/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="max-w-xl">
-                <p className="eyebrow text-brand mb-2 font-semibold">
+                <p className="section-caption">
                   Industrial Tooling & Manufacturing
                 </p>
                 <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold text-paper tracking-tight">
                   {siteConfig.cta.headline}
                 </h2>
-                <p className="text-sm text-gray-400 mt-2 font-body max-w-lg leading-relaxed">
+                <p className="text-sm text-neutral-300 mt-2 font-body max-w-lg leading-relaxed">
                   {siteConfig.cta.subheadline}
                 </p>
               </div>
               <div className="shrink-0 w-full md:w-auto">
                 <Link
                   href={siteConfig.cta.buttonHref}
-                  className="w-full md:w-auto inline-flex items-center justify-center skeuo-cta text-paper font-semibold text-sm md:text-base px-8 py-3.5 rounded-full transition-transform duration-150 select-none hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+                  className="action action-inverse w-full md:w-auto"
                 >
-                  {siteConfig.cta.buttonText}
+                  {siteConfig.cta.buttonText} <ArrowUpRight size={19} aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -102,7 +70,7 @@ export function Footer({ settings }: FooterProps) {
               <p className="font-heading text-xs font-semibold text-paper/90 tracking-wider uppercase">
                 {siteConfig.tagline}
               </p>
-              <p className="text-xs md:text-sm text-gray-400 leading-relaxed font-body">
+              <p className="text-xs md:text-sm text-neutral-300 leading-relaxed font-body">
                 {siteConfig.aboutParagraph}
               </p>
             </FooterAnimationItem>
@@ -123,7 +91,7 @@ export function Footer({ settings }: FooterProps) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="group relative inline-flex items-center text-sm text-gray-400 hover:text-brand transition-all duration-200 hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 w-fit"
+                        className="group relative inline-flex items-center text-sm text-neutral-300 hover:text-brand transition-all duration-200 hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 w-fit"
                       >
                         <span className="relative">
                           {item.label}
@@ -155,7 +123,7 @@ export function Footer({ settings }: FooterProps) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="group relative inline-flex items-center text-sm text-gray-400 hover:text-brand transition-all duration-200 hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 w-fit"
+                        className="group relative inline-flex items-center text-sm text-neutral-300 hover:text-brand transition-all duration-200 hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 w-fit"
                       >
                         <span className="relative">
                           {item.label}
@@ -182,7 +150,7 @@ export function Footer({ settings }: FooterProps) {
                 <span className="h-0.5 w-1.5 rounded-full bg-brand" />
               </div>
 
-              <div className="space-y-3.5 text-sm text-gray-400">
+              <div className="space-y-3.5 text-sm text-neutral-300">
                 {/* Email */}
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />

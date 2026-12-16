@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, Barlow, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
+  weight: "100 900",
   variable: "--font-inter",
 });
 
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-  variable: "--font-barlow",
+const archivo = localFont({
+  src: "./fonts/Archivo.woff2",
+  weight: "100 900",
+  variable: "--font-archivo",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const ibmPlexMono = localFont({
+  src: [
+    { path: "./fonts/PlexMono-400.woff2", weight: "400" },
+    { path: "./fonts/PlexMono-500.woff2", weight: "500" },
+  ],
   preload: false,
-  display: "swap",
   variable: "--font-plex-mono",
 });
 
@@ -50,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${barlow.variable} ${ibmPlexMono.variable} antialiased`}
+      className={`${inter.variable} ${archivo.variable} ${ibmPlexMono.variable} antialiased`}
       suppressHydrationWarning
     >
       <body

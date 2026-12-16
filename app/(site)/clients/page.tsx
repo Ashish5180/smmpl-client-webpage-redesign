@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
+import { PageVisual } from "@/components/ui/PageVisual";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FadeIn, MaskedHeadline } from "@/components/about/AboutMotion";
@@ -77,7 +78,7 @@ export default async function ClientsPage() {
       {/* SECTION 1: QUIET EDITORIAL HERO */}
       <section
         aria-labelledby="clients-hero-heading"
-        className="bg-[#f9f9fb] pt-28 sm:pt-32 md:pt-36 pb-14 border-b border-line"
+        className="page-lead lead-clients border-b border-line"
       >
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8">
@@ -97,22 +98,27 @@ export default async function ClientsPage() {
             </ol>
           </nav>
 
-          <h1
-            id="clients-hero-heading"
-            className="font-heading font-semibold text-ink text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] tracking-[-0.025em] max-w-4xl"
-          >
-            <MaskedHeadline
-              text="Trusted by teams who build at scale."
-              highlightPhrase="build at scale."
-            />
-          </h1>
+          <div className="lead-grid">
+            <div>
+              <h1
+                id="clients-hero-heading"
+                className="page-title"
+              >
+                <MaskedHeadline
+                  text="Trusted by teams who build at scale."
+                  highlightPhrase="build at scale."
+                />
+              </h1>
 
-          <FadeIn immediate delay={0.12}>
-            <p className="mt-5 text-neutral-600 text-base sm:text-lg leading-relaxed font-body max-w-[56ch]">
-              Long-term tooling partnerships built on dimensional accuracy,
-              consistent part quality, and dependable delivery schedules.
-            </p>
-          </FadeIn>
+              <FadeIn immediate delay={0.12}>
+                <p className="mt-5 text-neutral-600 text-base sm:text-lg leading-relaxed font-body max-w-[56ch]">
+                  Long-term tooling partnerships built on dimensional accuracy,
+                  consistent part quality, and dependable delivery schedules.
+                </p>
+              </FadeIn>
+            </div>
+            <PageVisual src="/visuals/floor.webp" />
+          </div>
 
           <dl className="mt-12 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line border-t border-line">
             {stats.map((stat, idx) => (
@@ -145,10 +151,7 @@ export default async function ClientsPage() {
           <FadeIn>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
               <div>
-                <div className="flex items-center gap-2.5 mb-3">
-                  <span className="w-5 h-[2px] bg-brand inline-block" />
-                  <span className="eyebrow text-neutral-600">OUR PARTNERS</span>
-                </div>
+                <p className="section-caption">OUR PARTNERS</p>
                 <h2
                   id="clients-gallery-heading"
                   className="font-heading font-bold text-ink text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.12] tracking-[-0.015em]"
@@ -172,7 +175,7 @@ export default async function ClientsPage() {
       {/* SECTION 3: FLAT RED CTA BAND (WCAG AA #B02418) */}
       <section
         aria-labelledby="clients-cta-heading"
-        className="bg-brand-dark text-paper py-20"
+        className="cta-band bg-brand-dark text-paper py-20"
       >
         <Container>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">

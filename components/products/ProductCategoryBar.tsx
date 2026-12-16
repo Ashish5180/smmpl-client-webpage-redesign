@@ -28,9 +28,9 @@ export function ProductCategoryBar({
   return (
     <nav
       aria-label="Product divisions"
-      className="border-b border-line bg-paper"
+      className="division-nav border-b border-line bg-paper"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container mx-auto w-full">
         <div className="flex items-center gap-5 sm:gap-7 overflow-x-auto">
           {items.map((item) => {
             const isActive =

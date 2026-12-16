@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import React from "react";
+import "./home-sections.css";
 import { Hero } from "@/components/home/Hero";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { HERO_SLIDES } from "@/lib/hero-slides";
+import { LeadershipSection } from "@/components/home/LeadershipSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { ProductsSection } from "@/components/home/ProductsSection";
@@ -139,28 +143,22 @@ export default async function HomePage() {
   ];
 
   return (
-    <div>
+    <div className="home-page">
       <JsonLd data={homeStructuredData} />
 
-      {/* 1. Hero Section */}
-      <Hero slides={heroSlides} />
+      <Hero />
+      <LeadershipSection leaders={leaders} />
+      <AboutSection />
+      <HeroCarousel slides={heroSlides.length ? heroSlides : HERO_SLIDES} />
 
-      {/* 2. About SMMIPL Section */}
-      <AboutSection leaders={leaders} />
-
-      {/* 3. Industries We Served Section */}
       <IndustriesSection industries={industries} />
 
-      {/* 4. Our Products Section */}
       <ProductsSection products={products} />
 
-      {/* 5. Trusted By (Stats + Clients) Section */}
       <TrustedSection stats={stats} clientRows={clientRows} />
 
-      {/* 6. Get A Quote Section */}
-      <QuoteBuilder />
+      <QuoteBuilder className="home-quote" />
 
-      {/* 7. Latest Blogs & News Section */}
       <BlogSection posts={recentPosts} />
     </div>
   );

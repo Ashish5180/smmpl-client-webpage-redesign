@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useMotionPreference } from "@/components/ui/useMotionPreference";
+import { Reveal } from "@/components/ui/Reveal";
 import { CountUp } from "@/components/home/CountUp";
 import type { AboutFact } from "@/lib/about-config";
 
@@ -16,7 +18,6 @@ export function MaskedHeadline({
   className?: string;
   highlightPhrase?: string;
 }) {
-  const prefersReduced = useReducedMotion();
   const words = text.split(" ");
   const highlightTokens = new Set(
     (highlightPhrase ?? "")
@@ -31,25 +32,17 @@ export function MaskedHeadline({
         const isHighlighted = highlightTokens.has(word.toLowerCase());
 
         return (
-          <span
-            key={`${word}-${idx}`}
-            className="inline-block overflow-hidden align-bottom pt-[0.06em] -mt-[0.06em] pb-[0.22em] -mb-[0.22em] mr-[0.24em] last:mr-0"
-          >
-            <motion.span
-              className={`inline-block ${isHighlighted ? "text-brand" : ""}`}
-              initial={
-                prefersReduced ? { opacity: 0 } : { y: "115%", opacity: 0 }
-              }
-              animate={{ y: 0, opacity: 1 }}
-              transition={{
-                duration: prefersReduced ? 0.2 : 0.65,
-                ease: EASE_OUT,
-                delay: prefersReduced ? 0 : idx * 0.08,
-              }}
-            >
-              {word}
-            </motion.span>
-          </span>
+          <React.Fragment key={idx}>
+            {idx > 0 && " "}
+            <span className="word-mask">
+              <span
+                className={isHighlighted ? "text-brand" : undefined}
+                style={{ animationDelay: Math.min(idx * 55, 360) + "ms" }}
+              >
+                {word}
+              </span>
+            </span>
+          </React.Fragment>
         );
       })}
     </span>
@@ -67,36 +60,14 @@ export function FadeIn({
   delay?: number;
   immediate?: boolean;
 }) {
-  const prefersReduced = useReducedMotion();
-  const initial = prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 };
-  const target = { opacity: 1, y: 0 };
-
-  if (immediate) {
-    // Render hero copy immediately visible so SSR first paint isn't delayed for LCP
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      initial={initial}
-      whileInView={target}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: prefersReduced ? 0.15 : 0.5,
-        ease: EASE_OUT,
-        delay: prefersReduced ? 0 : delay,
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  if (immediate) return <div className={className}>{children}</div>;
+  return <Reveal delay={delay} className={className}>{children}</Reveal>;
 }
 
 export function AboutFactsStrip({ facts }: { facts: AboutFact[] }) {
   const stripRef = useRef<HTMLDListElement | null>(null);
   const isInView = useInView(stripRef, { once: true, amount: 0.3 });
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useMotionPreference();
 
   return (
     <dl
@@ -134,9 +105,9 @@ export function AboutFactsStrip({ facts }: { facts: AboutFact[] }) {
                   : "text-lg sm:text-[1.15rem]"
               }`}
             >
-              {isNumeric && !prefersReduced ? (
+              {typeof fact.numericValue === "number" && !prefersReduced ? (
                 <CountUp
-                  value={fact.numericValue!}
+                  value={fact.numericValue}
                   suffix={fact.suffix ?? ""}
                   duration={1200}
                   inView={isInView}

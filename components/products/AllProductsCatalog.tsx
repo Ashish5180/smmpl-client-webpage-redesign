@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
+import { coverFit, productCover } from "@/components/products/productCover";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -50,6 +51,7 @@ export function AllProductsCatalog({ categories }: AllProductsCatalogProps) {
       <div className="divide-y divide-line border-y border-line">
         {categories.map((category, idx) => {
           const isEven = idx % 2 === 1;
+          const cover = productCover(category.image);
           const previewThumbnails = category.gallery.slice(1, 5);
 
           return (
@@ -76,15 +78,15 @@ export function AllProductsCatalog({ categories }: AllProductsCatalogProps) {
                   className="group relative block w-full aspect-[16/10] rounded-3xl overflow-hidden bg-[#f4f4f6] focus-visible:outline-2 focus-visible:outline-brand-action focus-visible:outline-offset-4"
                 >
                   <Image
-                    src={category.image.url}
-                    alt={category.image.alt}
+                    src={cover.url}
+                    alt={cover.alt}
                     fill
                     priority={idx === 0}
                     sizes="(max-width: 1024px) 100vw, 48vw"
-                    unoptimized={category.image.url.endsWith(".svg")}
-                    placeholder={category.image.blurDataURL ? "blur" : "empty"}
-                    blurDataURL={category.image.blurDataURL}
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    unoptimized={cover.url.endsWith(".svg") || cover.url.startsWith("https://cdn.sanity.io/")}
+                    placeholder={cover.blurDataURL ? "blur" : "empty"}
+                    blurDataURL={cover.blurDataURL}
+                    className={`${coverFit(cover.url)} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
                   />
                 </Link>
               </div>

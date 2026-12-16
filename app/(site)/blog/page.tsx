@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
+import { PageVisual } from "@/components/ui/PageVisual";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { FadeIn, MaskedHeadline } from "@/components/about/AboutMotion";
@@ -84,7 +85,7 @@ export default async function BlogPage() {
       {/* SECTION 1: QUIET JOURNAL MASTHEAD */}
       <section
         aria-labelledby="blog-hero-heading"
-        className="bg-[#f9f9fb] pt-28 sm:pt-32 md:pt-36 pb-14 border-b border-line"
+        className="page-lead lead-blog border-b border-line"
       >
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8">
@@ -104,16 +105,13 @@ export default async function BlogPage() {
             </ol>
           </nav>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="lead-grid">
             <div className="max-w-3xl">
-              <div className="flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-[2px] bg-brand inline-block" />
-                <span className="eyebrow text-neutral-600">JOURNAL</span>
-              </div>
+              <p className="section-caption">JOURNAL</p>
 
               <h1
                 id="blog-hero-heading"
-                className="font-heading font-semibold text-ink text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.03] tracking-[-0.025em]"
+                className="page-title"
               >
                 <MaskedHeadline
                   text="Tooling Notes & Engineering Journal."
@@ -128,7 +126,7 @@ export default async function BlogPage() {
                 </p>
               </FadeIn>
             </div>
-
+            <PageVisual src="/visuals/parts.webp" />
             {posts.length > 0 && (
               <div className="shrink-0 font-mono text-xs text-muted tabular-nums">
                 {String(posts.length).padStart(2, "0")} Published Dispatches
@@ -148,7 +146,7 @@ export default async function BlogPage() {
       {/* SECTION 3: FLAT RED CTA BAND (WCAG AA #B02418) */}
       <section
         aria-labelledby="blog-cta-heading"
-        className="bg-brand-dark text-paper py-20"
+        className="cta-band bg-brand-dark text-paper py-20"
       >
         <Container>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">

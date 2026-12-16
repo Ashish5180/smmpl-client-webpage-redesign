@@ -10,7 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { DEFAULT_LEADERS, type LeadershipMember } from "@/sanity/lib/queries";
+import { Reveal } from "@/components/ui/Reveal";
 import { AboutVisual } from "./AboutVisual";
 
 const TOOLING_CAPABILITIES = [
@@ -22,39 +22,29 @@ const TOOLING_CAPABILITIES = [
   { label: "Fixtures (Trimming, Checking, Shrinkage)", icon: Crosshair },
 ];
 
-interface AboutSectionProps {
-  leaders?: LeadershipMember[];
-}
-
-export function AboutSection({ leaders }: AboutSectionProps) {
+export function AboutSection() {
   return (
     <section
       id="about-smmipl"
       aria-labelledby="about-smmipl-heading"
-      className="relative py-16 md:py-24 bg-paper text-ink border-t border-line overflow-hidden"
+      className="company-story bg-paper text-ink"
     >
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="story-layout">
           {/* Left Column: Semantic Story & Technical Tooling Scope */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2 mb-3 sm:mb-4">
-              <span className="w-4 h-[2px] bg-brand inline-block rounded-full" />
-              <span className="text-xs font-semibold tracking-wider uppercase text-neutral-600 font-body">
-                About SMMIPL
-              </span>
-            </div>
+          <Reveal className="story-copy">
+            <p className="section-caption">About SMMIPL</p>
 
             {/* Main Section Heading */}
             <h2
               id="about-smmipl-heading"
               className="font-heading font-bold text-ink text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.14] tracking-[-0.015em] text-balance mb-6"
             >
-              Welcome to Shri Maruti Moulds India Private Limited
+              Welcome to <span>Shri Maruti Moulds</span> India Private Limited
             </h2>
 
             {/* Paragraph 1 */}
-            <p className="text-neutral-700 text-base sm:text-[1.05rem] leading-[1.65] font-body mb-5 max-w-[65ch]">
+            <p className="text-neutral-700 text-base sm:text-[1.05rem] leading-[1.65] font-body max-w-[65ch]">
               At Shri Maruti Moulds India Private Limited, we are excellence in the
               field of design, development and manufacturing of high-quality all
               type of tooling solutions.
@@ -62,10 +52,10 @@ export function AboutSection({ leaders }: AboutSectionProps) {
 
             {/* Structured Tooling Capabilities Matrix */}
             <div
-              className="my-3 p-4 sm:p-5 rounded-xl border border-line bg-neutral-50/70"
+              className="tooling-list"
               aria-label="SMMIPL Core Tooling Solutions"
             >
-              <div className="flex items-center justify-between mb-3 border-b border-line pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted font-body">
                   Tooling Specializations
                 </span>
@@ -77,7 +67,7 @@ export function AboutSection({ leaders }: AboutSectionProps) {
                 {TOOLING_CAPABILITIES.map(({ label, icon: Icon }) => (
                   <li
                     key={label}
-                    className="flex items-start gap-2 text-xs sm:text-sm font-medium text-ink font-body"
+                    className="flex items-start gap-2 text-sm font-medium text-ink font-body"
                   >
                     <Icon className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                     <span>{label}</span>
@@ -87,7 +77,7 @@ export function AboutSection({ leaders }: AboutSectionProps) {
             </div>
 
             {/* Paragraph 2 */}
-            <p className="text-neutral-600 text-base sm:text-[1.02rem] leading-[1.65] font-body mt-4 mb-8 max-w-[65ch]">
+            <p className="text-neutral-600 text-base sm:text-[1.02rem] leading-[1.65] font-body mb-8 max-w-[65ch]">
               We have become one of India’s leading commercial tool rooms, with over
               7+ years of experience serving the automotive and engineering
               industries. Our state-of-the-art manufacturing facility, combined with
@@ -99,7 +89,7 @@ export function AboutSection({ leaders }: AboutSectionProps) {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/about-us"
-                className="group bg-brand-action hover:bg-brand-dark text-paper font-medium h-12 px-7 rounded-lg inline-flex items-center gap-2.5 transition-colors text-sm sm:text-base cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-action select-none"
+                className="action"
               >
                 <span>Know More</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -109,14 +99,8 @@ export function AboutSection({ leaders }: AboutSectionProps) {
                 IMT Manesar // Gurugram
               </span>
             </div>
-          </div>
-
-          {/* Right Column: Frameless Leadership Visual */}
-          <div className="lg:col-span-6 w-full">
-            <AboutVisual
-              leaders={leaders && leaders.length > 0 ? leaders : DEFAULT_LEADERS}
-            />
-          </div>
+          </Reveal>
+          <AboutVisual />
         </div>
       </Container>
     </section>

@@ -147,7 +147,7 @@ interface RawSiteSettings {
     name: string;
     role: string;
     isPrimary?: boolean;
-    image: SanityImageField;
+    image?: SanityImageField;
   }>;
 }
 
@@ -333,20 +333,16 @@ export async function getSiteLayoutSettings(): Promise<SiteLayoutData> {
 }
 
 function mapSanityLeaders(rawLeaders?: RawSiteSettings["leaders"]): LeadershipMember[] {
-  const valid = (rawLeaders ?? []).filter((item) => item?.image?.asset);
-  if (valid.length === 0) return [];
-  return valid.map((item) => ({
+  // Keep a published name and role visible even if its asset is still unavailable.
+  const members = (rawLeaders ?? []).filter((item) => item?.name && item.role);
+  return members.map((item) => ({
     id: item._key,
     name: item.name,
     role: item.role,
-    image: urlFor(item.image)
-      .width(720)
-      .height(900)
-      .fit("crop")
-      .auto("format")
-      .quality(85)
-      .url(),
-    alt: item.image?.alt || `${item.name}, ${item.role}`,
+    image: item.image?.asset?._id
+      ? urlFor(item.image).width(800).height(1000).fit("crop").auto("format").quality(85).url()
+      : "",
+    alt: item.image?.alt || [item.name, item.role].join(", "),
     blurDataURL: item.image?.asset?.metadata?.lqip,
     isPrimary: Boolean(item.isPrimary),
   }));
@@ -388,7 +384,7 @@ export async function getHomePageData(): Promise<HomePageData> {
       .fetch<RawHomeQueryResult>(
         HOME_PAGE_QUERY,
         {},
-        { next: { revalidate: 30, tags: ["home"] } }
+        { next: { revalidate: 30, tags: ["home", "siteSettings"] } }
       );
 
     const heroSlides: HeroSlide[] =

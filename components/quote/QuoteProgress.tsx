@@ -46,7 +46,7 @@ export function QuoteProgress({
               }`}
             >
               <span
-                className={`block font-mono text-[10px] tabular-nums transition-colors duration-200 ${
+                className={`block font-mono text-xs tabular-nums transition-colors duration-200 ${
                   isCurrent
                     ? "text-brand-dark font-semibold"
                     : isCompleted
@@ -57,12 +57,12 @@ export function QuoteProgress({
                 0{item.number}
               </span>
               <span
-                className={`block font-heading text-xs sm:text-sm tracking-tight mt-0.5 truncate transition-colors duration-200 ${
+                className={`block font-heading text-sm sm:text-base tracking-tight mt-0.5 truncate transition-colors duration-200 ${
                   isCurrent
                     ? "text-ink font-bold"
                     : isCompleted
                       ? "text-ink font-medium"
-                      : "text-gray-400"
+                      : "text-muted"
                 }`}
               >
                 {item.label}
@@ -98,9 +98,9 @@ export function QuoteProgress({
 
       <div className="h-[3px] w-full bg-gray-200 overflow-hidden">
         <motion.div
-          className="h-full bg-brand"
+          className="h-full bg-brand origin-left"
           initial={false}
-          animate={{ width: `${progressPercent}%` }}
+          animate={{ scaleX: progressPercent / 100 }}
           transition={
             prefersReduced
               ? { duration: 0.1 }

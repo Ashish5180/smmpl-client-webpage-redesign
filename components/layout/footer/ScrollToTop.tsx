@@ -19,7 +19,7 @@ export function ScrollToTop() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   };
 
@@ -27,9 +27,10 @@ export function ScrollToTop() {
     <button
       type="button"
       onClick={scrollToTop}
+      disabled={!visible}
       aria-label="Back to top"
       className={cn(
-        "fixed bottom-6 right-6 z-40 h-11 w-11 rounded-xl skeuo-cta text-paper flex items-center justify-center shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 cursor-pointer",
+        "fixed bottom-6 right-6 z-40 h-11 w-11 rounded-md border border-paper/50 bg-ink hover:bg-brand-dark text-paper flex items-center justify-center shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 cursor-pointer",
         visible
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 translate-y-4 pointer-events-none"

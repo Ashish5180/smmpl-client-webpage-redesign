@@ -2,6 +2,8 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { Reveal } from "@/components/ui/Reveal";
+import { coverFit, productCover } from "@/components/products/productCover";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -59,10 +61,11 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
 
   const safeActiveIdx = products.length > 0 ? activeIdx % products.length : 0;
   const activeProduct = products[safeActiveIdx] ?? products[0];
+  const cover = productCover(activeProduct.image);
 
   return (
     <div className="hidden lg:grid lg:grid-cols-[55fr_45fr] lg:gap-12 xl:gap-16 items-start">
-      {/* Left: 6-Row Vertical Product Index */}
+      {/* Keyboard and pointer both drive the same preview. */}
       <ul className="border-t border-line">
         {products.map((product, index) => {
           const isActive = index === safeActiveIdx;
@@ -78,7 +81,7 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
                 ease: "easeOut",
                 delay: prefersReduced ? 0 : index * 0.06,
               }}
-              className="relative border-b border-line"
+              className="relative border-b border-line product-row"
             >
               <Link
                 ref={(el) => {
@@ -101,8 +104,8 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
                     {product.number}
                   </span>
                   <span
-                    className={`font-heading font-semibold text-[clamp(1.75rem,2.8vw,2.75rem)] leading-[1.1] tracking-[-0.015em] transition-colors duration-200 ${
-                      isActive ? "text-ink" : "text-gray-400"
+                    className={`font-heading font-semibold text-[clamp(1.75rem,2.8vw,2.75rem)] leading-[1.1] tracking-[-0.04em] transition-colors duration-200 ${
+                      isActive ? "text-brand" : "text-ink"
                     }`}
                   >
                     {product.title}
@@ -113,7 +116,7 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
                   className={`w-6 h-6 shrink-0 transition-[transform,color] duration-300 ease-out ${
                     isActive
                       ? "text-brand -rotate-45"
-                      : "text-gray-400 rotate-0"
+                      : "text-muted rotate-0"
                   }`}
                   aria-hidden="true"
                 />
@@ -132,10 +135,9 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
       </ul>
 
       {/* Right: Sticky Flat Preview Panel (never remounted) */}
-      <div className="sticky top-24" aria-live="polite">
-        <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden bg-neutral-100">
-          {/* Tiny flat chip at top-left */}
-          <span className="absolute top-4 left-4 z-10 inline-flex items-center px-3 py-1 rounded-full bg-paper border border-line font-mono text-xs text-ink tabular-nums">
+      <div className="sticky top-24 product-preview" aria-live="polite">
+        <Reveal className="product-plate">
+          <span className="product-number font-mono tabular-nums">
             {activeProduct.number}
           </span>
 
@@ -145,9 +147,9 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
               initial={
                 prefersReduced
                   ? { opacity: 0 }
-                  : { opacity: 0, scale: 1.04 }
+                  : { opacity: 0, scale: 1.035, y: 14 }
               }
-              animate={{ opacity: 1, scale: 1 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{
                 duration: prefersReduced ? 0.15 : 0.5,
@@ -156,18 +158,18 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
               className="absolute inset-0"
             >
               <Image
-                src={activeProduct.image.url}
-                alt={activeProduct.image.alt}
+                src={cover.url}
+                alt={cover.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover"
-                unoptimized={activeProduct.image.url.endsWith(".svg")}
-                placeholder={activeProduct.image.blurDataURL ? "blur" : "empty"}
-                blurDataURL={activeProduct.image.blurDataURL}
+                className={coverFit(cover.url)}
+                unoptimized={cover.url.endsWith(".svg") || cover.url.startsWith("https://cdn.sanity.io/")}
+                placeholder={cover.blurDataURL ? "blur" : "empty"}
+                blurDataURL={cover.blurDataURL}
               />
             </motion.div>
           </AnimatePresence>
-        </div>
+        </Reveal>
 
         {/* Description + View product link */}
         <div className="mt-6 min-h-[5.5rem]">
@@ -184,7 +186,7 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
                 ease: "easeOut",
               }}
             >
-              <p className="text-neutral-600 text-base leading-relaxed line-clamp-2 max-w-[54ch]">
+              <p className="text-neutral-600 text-base leading-relaxed max-w-[54ch]">
                 {activeProduct.description}
               </p>
 

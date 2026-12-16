@@ -218,7 +218,7 @@ export default async function BlogArticlePage({
 
       {/* ARTICLE HEADER */}
       <article>
-        <header className="bg-[#f9f9fb] pt-28 sm:pt-32 md:pt-36 pb-12 border-b border-line">
+        <header className="page-lead lead-article border-b border-line">
           <Container>
             <nav aria-label="Breadcrumb" className="mb-8">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-muted font-body">
@@ -269,7 +269,7 @@ export default async function BlogArticlePage({
                 </span>
               </div>
 
-              <h1 className="mt-4 font-heading font-semibold text-ink text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] tracking-[-0.02em] text-balance">
+              <h1 className="page-title">
                 {post.title}
               </h1>
 
@@ -402,10 +402,7 @@ export default async function BlogArticlePage({
           <Container>
             <div className="flex items-end justify-between gap-4 mb-10">
               <div>
-                <div className="flex items-center gap-2.5 mb-2.5">
-                  <span className="w-5 h-[2px] bg-brand inline-block" />
-                  <span className="eyebrow text-neutral-600">CONTINUE READING</span>
-                </div>
+                <p className="section-caption">CONTINUE READING</p>
                 <h2
                   id="related-articles-heading"
                   className="font-heading font-bold text-ink text-2xl sm:text-3xl tracking-tight"

@@ -22,19 +22,14 @@ export function ProductsSection({ products }: ProductsSectionProps) {
     <section
       id="our-products"
       aria-labelledby="our-products-heading"
-      className="py-16 md:py-24 bg-paper text-ink border-t border-line"
+      className="product-section bg-surface text-ink"
     >
       <Container>
         {/* Header: Left Eyebrow + H2 + One-line subtext, Right All Products link */}
-        <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
+        <Reveal className="product-intro">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-[2px] bg-brand inline-block" />
-                <span className="text-xs font-semibold tracking-wider uppercase text-neutral-600 font-body">
-                  {PRODUCTS_HEADER.eyebrow}
-                </span>
-              </div>
+              <p className="section-caption">{PRODUCTS_HEADER.eyebrow}</p>
 
               <h2
                 id="our-products-heading"
@@ -50,7 +45,7 @@ export function ProductsSection({ products }: ProductsSectionProps) {
 
             <Link
               href={PRODUCTS_HEADER.ctaHref}
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-brand-action transition-colors self-start md:self-end min-h-[44px] focus-visible:outline-2 focus-visible:outline-brand-action focus-visible:outline-offset-2 rounded-sm"
+              className="action self-start md:self-end shrink-0"
             >
               <span>{PRODUCTS_HEADER.ctaLabel}</span>
               <ArrowRight

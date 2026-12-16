@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
-import { cn } from "@/lib/utils";
+import { useInView } from "motion/react";
 
 export interface RevealProps {
   children: React.ReactNode;
@@ -11,15 +10,17 @@ export interface RevealProps {
 }
 
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const visible = useInView(ref, { once: true, margin: "0px 0px -4% 0px" });
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, ease: "easeOut", delay }}
-      className={cn(className)}
+    <div
+      ref={ref}
+      className={className}
+      data-reveal={visible ? "entered" : "waiting"}
+      style={{ animationDelay: `${delay}s` }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

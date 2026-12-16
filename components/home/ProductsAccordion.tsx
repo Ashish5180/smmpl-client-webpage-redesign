@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { coverFit, productCover } from "@/components/products/productCover";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ChevronDown, ArrowRight } from "lucide-react";
@@ -22,9 +23,10 @@ export function ProductsAccordion({ products }: ProductsAccordionProps) {
   };
 
   return (
-    <ul className="lg:hidden border-t border-line divide-y divide-line">
+    <ul className="product-accordion lg:hidden border-t border-line divide-y divide-line">
       {products.map((product, index) => {
         const isOpen = openSlug === product.slug;
+        const cover = productCover(product.image);
         const panelId = `product-accordion-panel-${product.slug}`;
 
         return (
@@ -49,14 +51,14 @@ export function ProductsAccordion({ products }: ProductsAccordionProps) {
               <div className="flex items-baseline gap-4">
                 <span
                   className={`font-mono text-xs tabular-nums transition-colors duration-200 ${
-                    isOpen ? "text-brand font-medium" : "text-gray-400"
+                    isOpen ? "text-brand font-medium" : "text-muted"
                   }`}
                 >
                   {product.number}
                 </span>
                 <span
                   className={`font-heading font-semibold text-2xl sm:text-3xl tracking-tight transition-colors duration-200 ${
-                    isOpen ? "text-ink" : "text-gray-400"
+                    isOpen ? "text-brand" : "text-ink"
                   }`}
                 >
                   {product.title}
@@ -65,7 +67,7 @@ export function ProductsAccordion({ products }: ProductsAccordionProps) {
 
               <ChevronDown
                 className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
-                  isOpen ? "rotate-180 text-brand" : "text-gray-400"
+                  isOpen ? "rotate-180 text-brand" : "text-muted"
                 }`}
                 aria-hidden="true"
               />
@@ -93,16 +95,16 @@ export function ProductsAccordion({ products }: ProductsAccordionProps) {
                   className="overflow-hidden"
                 >
                   <div className="pb-6 pt-1 space-y-4">
-                    <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-100">
+                    <div className="product-plate relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-paper">
                       <Image
-                        src={product.image.url}
-                        alt={product.image.alt}
+                        src={cover.url}
+                        alt={cover.alt}
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover"
-                        unoptimized={product.image.url.endsWith(".svg")}
-                        placeholder={product.image.blurDataURL ? "blur" : "empty"}
-                        blurDataURL={product.image.blurDataURL}
+                        className={coverFit(cover.url)}
+                        unoptimized={cover.url.endsWith(".svg") || cover.url.startsWith("https://cdn.sanity.io/")}
+                        placeholder={cover.blurDataURL ? "blur" : "empty"}
+                        blurDataURL={cover.blurDataURL}
                       />
                     </div>
 

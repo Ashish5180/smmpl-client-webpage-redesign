@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { PageVisual } from "@/components/ui/PageVisual";
 import { ArrowRight, Cpu, Globe, ShieldCheck } from "lucide-react";
+import { LeaderPortrait } from "@/components/ui/LeaderPortrait";
 import { Container } from "@/components/ui/Container";
 import {
   ABOUT_PAGE_CONFIG,
@@ -49,64 +50,6 @@ const PILLAR_ICONS: Record<AboutPillar["icon"], React.ComponentType<{ className?
   Globe,
   ShieldCheck,
 };
-
-function LeaderPortrait({
-  leader,
-  compact = false,
-}: {
-  leader: AboutLeader;
-  compact?: boolean;
-}) {
-  const hasPhoto = Boolean(leader.photo.url);
-
-  return (
-    <figure className={compact ? "mt-8 max-w-[240px]" : "w-full max-w-[380px]"}>
-      <div className="flex items-end gap-3">
-        <div
-          className={`relative w-full aspect-[4/5] rounded-3xl overflow-hidden bg-neutral-100 ${
-            hasPhoto ? "" : "border border-line flex items-center justify-center"
-          }`}
-        >
-          {hasPhoto ? (
-            <Image
-              src={leader.photo.url}
-              alt={leader.photo.alt}
-              fill
-              sizes={compact ? "240px" : "(max-width: 1023px) 100vw, 380px"}
-              className="object-cover object-top"
-            />
-          ) : (
-            <span className="font-mono text-xs uppercase tracking-widest text-muted select-none">
-              Photo
-            </span>
-          )}
-        </div>
-
-        {!compact && (
-          <span
-            aria-hidden="true"
-            className="hidden sm:block shrink-0 font-mono text-[10px] tracking-[0.2em] uppercase text-ink/40 [writing-mode:vertical-rl] select-none pb-2"
-          >
-            {ABOUT_PAGE_CONFIG.story.verticalLabel}
-          </span>
-        )}
-      </div>
-
-      <figcaption className="mt-4">
-        <p
-          className={`font-heading font-semibold text-ink tracking-tight ${
-            compact ? "text-base" : "text-lg"
-          }`}
-        >
-          {leader.name}
-        </p>
-        <p className="text-sm text-neutral-600 font-body mt-0.5">
-          {leader.title}
-        </p>
-      </figcaption>
-    </figure>
-  );
-}
 
 export const revalidate = 30;
 
@@ -158,23 +101,8 @@ export default async function AboutUsPage() {
       {/* SECTION 1: PAGE HERO */}
       <section
         aria-labelledby="about-hero-heading"
-        className="relative bg-[#f9f9fb] pt-28 sm:pt-32 md:pt-36 pb-16 border-b border-line"
+        className="page-lead lead-about-us border-b border-line"
       >
-        {/* Faint blueprint grid <=4% opacity fading smoothly at edges */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(11,11,12,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,11,12,0.035) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage:
-              "radial-gradient(ellipse 75% 80% at 50% 45%, black 35%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 75% 80% at 50% 45%, black 35%, transparent 100%)",
-          }}
-        />
-
         <Container className="relative z-10">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -194,18 +122,14 @@ export default async function AboutUsPage() {
             </ol>
           </nav>
 
-          {/* Red eyebrow line + ABOUT US */}
-          <div className="flex items-center gap-2.5 mb-4">
-            <span className="w-5 h-[2px] bg-brand inline-block" />
-            <span className="eyebrow text-neutral-600">{hero.eyebrow}</span>
-          </div>
+          <p className="section-caption">{hero.eyebrow}</p>
 
           {/* Display H1 */}
           <h1
             id="about-hero-heading"
-            className="font-heading font-semibold text-ink text-[clamp(3rem,6vw,5.5rem)] leading-[0.98] tracking-[-0.025em]"
+            className="page-title"
           >
-            <MaskedHeadline text={hero.heading} />
+            <MaskedHeadline text={hero.heading} highlightPhrase="Story" />
           </h1>
 
           {/* One-line subtext fading in after 120ms */}
@@ -215,44 +139,38 @@ export default async function AboutUsPage() {
             </p>
           </FadeIn>
 
-          {/* Optional wide tool-room image slot (renders nothing if empty) */}
-          {hero.image.url ? (
-            <div className="relative mt-10 w-full aspect-[21/9] rounded-3xl overflow-hidden bg-neutral-100">
-              <Image
-                src={hero.image.url}
-                alt={hero.image.alt}
-                fill
-                priority
-                sizes="(max-width: 1280px) 100vw, 1216px"
-                className="object-cover"
-              />
-            </div>
-          ) : null}
+          <PageVisual
+            src={hero.image.url || "/visuals/team.webp"}
+            alt={hero.image.url ? hero.image.alt : ""}
+            wide
+          />
         </Container>
       </section>
 
       {/* SECTION 2: THE STORY */}
-      <section aria-labelledby="about-story-heading" className="py-20 md:py-28">
+      <section id="about-story" aria-labelledby="about-story-heading" className="py-20 md:py-28">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-            {/* Left Column (5/12): Sticky Leader Portrait(s) */}
-            <div className="lg:col-span-5 lg:sticky lg:top-24">
-              {displayLeaders[0] && (
-                <LeaderPortrait leader={displayLeaders[0]} />
-              )}
-              {displayLeaders[1] && (
-                <LeaderPortrait leader={displayLeaders[1]} compact />
-              )}
+            <div className="story-leaders lg:col-span-5 lg:sticky lg:top-28">
+              <p className="section-caption">{story.verticalLabel}</p>
+              {displayLeaders.map((leader) => (
+                <figure key={leader._id}>
+                  <LeaderPortrait
+                    name={leader.name}
+                    image={leader.photo.url}
+                    alt={leader.photo.alt}
+                  />
+                  <figcaption>
+                    <p className="font-heading font-semibold">{leader.name}</p>
+                    <p className="mt-1 text-muted">{leader.title}</p>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
 
             {/* Right Column (7/12): Narrative, Facts Strip & Looking Ahead */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-[2px] bg-brand inline-block" />
-                <span className="eyebrow text-neutral-600">
-                  {story.eyebrow}
-                </span>
-              </div>
+              <p className="section-caption">{story.eyebrow}</p>
 
               <h2
                 id="about-story-heading"
@@ -306,10 +224,7 @@ export default async function AboutUsPage() {
       >
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-14 md:mb-16">
-            <div className="inline-flex items-center justify-center gap-2.5 mb-3">
-              <span className="w-5 h-[2px] bg-brand inline-block" />
-              <span className="eyebrow text-neutral-600">{pillars.eyebrow}</span>
-            </div>
+            <p className="section-caption">{pillars.eyebrow}</p>
             <h2
               id="about-pillars-heading"
               className="font-heading font-bold text-ink text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.12] tracking-[-0.015em] text-balance"
@@ -392,7 +307,7 @@ export default async function AboutUsPage() {
       {/* SECTION 4: FULL-BLEED FLAT RED CTA BAND (uses #B02418 for >=4.5:1 WCAG AA contrast with white text) */}
       <section
         aria-labelledby="about-cta-heading"
-        className="bg-brand-dark text-paper py-20"
+        className="cta-band bg-brand-dark text-paper py-20"
       >
         <Container>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">

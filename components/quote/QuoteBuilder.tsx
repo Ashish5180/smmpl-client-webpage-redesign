@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Phone } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site";
 import { QUOTE_CONTACT_CONFIG, QUOTE_HEADER } from "@/lib/quote-config";
@@ -195,19 +196,8 @@ export function QuoteBuilder({
         <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-12 xl:gap-16 items-start">
           <div>
             {/* Editorial Header Reveal */}
-            <motion.div
-              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-8"
-            >
-              <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-6 h-[2px] bg-brand inline-block" />
-                <span className="text-xs font-semibold tracking-wider uppercase text-brand font-body">
-                  {QUOTE_HEADER.eyebrow}
-                </span>
-              </div>
+            <Reveal className="mb-8">
+              <p className="section-caption">{QUOTE_HEADER.eyebrow}</p>
 
               <HeadingTag
                 id="get-a-quote-heading"
@@ -219,7 +209,7 @@ export function QuoteBuilder({
               <p className="text-neutral-600 text-base leading-[1.6] font-body mt-3 max-w-[60ch]">
                 {QUOTE_HEADER.subtext}
               </p>
-            </motion.div>
+            </Reveal>
 
             {submittedRef ? (
               <QuoteSuccess reference={submittedRef} />
